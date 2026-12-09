@@ -15,7 +15,7 @@ npm run dev
 
 ## Program and course landing pages
 
-The main navigation opens dedicated landing pages at `/school-programs`, `/college-programs`, and `/courses`. The school and college directories show program summaries, audience, delivery format, and key topics, with links to each complete program page. The course directory links to all 11 course categories and their individual course lists.
+The main navigation opens the dedicated `/about` page and the `/school-programs`, `/college-programs`, and `/courses` directories. School and college program links on the home page open their individual detail pages. The home page also includes the featured robotics project at `/#projects`; its detail view documents the ultrasonic object-avoidance rover and uses the supplied robotics imagery.
 
 ## School program pages
 
@@ -43,6 +43,8 @@ The form validates required fields in the browser and prepares a message for `he
 - Contact details and social links are sourced from Stackenzo’s official website.
 - Course categories and course titles are transcribed from the supplied Courses document; schedules and course availability should be confirmed with Stackenzo.
 - The interactive rover is an original procedural 3D model based on the supplied Stackenzo STEM DIY robotics kit photo; no external model is embedded. The hero includes orbit, pan, zoom, component hover notes, signal-flow animation, and explode/reassemble teaching states.
+- The dedicated About page reuses the site's existing vision, mission, and leadership information. The Gallery and featured project use the supplied local robotics and learning images rather than unrelated stock photos.
+- The official phone number is intentionally unset in `src/config/contact.ts`. Contact and footer call/WhatsApp links remain hidden until the verified number is added there.
 - The impact figures follow the supplied visual reference and animate on scroll; confirm their current accuracy before production. Vision and mission copy is adapted from published Stackenzo material. Team profiles use publicly named leadership: Syamanth Vishnu Thummalapalli (Founder) and Alimili Durga Charan (Head of Research & Development).
 - The School Programs card uses a generated image of students building a STEM robotics rover. Other course and college images load from Unsplash; replace them with approved Stackenzo imagery for production.
 

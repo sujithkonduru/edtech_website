@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight, Atom, Bot, BriefcaseBusiness, Check, ChevronDown, Code2, Cpu, Eye, Globe2, Lightbulb, Menu, MoveUpRight, PackageCheck, Pause, Play, Radio, School, Target, Users, X } from 'lucide-react';
 import './styles.css';
+import { contactConfig } from './config/contact';
 import type { KitPart } from './ArmScene';
 
 // Load the heavier 3D scene only on the School Programs landing page that uses it.
@@ -248,7 +249,7 @@ const collegePageContent: Record<string, ProgramPageContent> = {
   },
   'faculty-development-programs': provisionalFieldContent,
 };
-const navItems = [['Home', '/#home'], ['School Programs', '/school-programs'], ['College Programs', '/college-programs'], ['Courses', '/courses'], ['Impact', '/#impact'], ['About', '/#vision-mission']] as const;
+const navItems = [['Home', '/#home'], ['School Programs', '/school-programs'], ['College Programs', '/college-programs'], ['Courses', '/courses'], ['Projects', '/#projects'], ['Impact', '/#impact'], ['About', '/about']] as const;
 const photo = (id: string, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
 
 function Reveal({ children, className = '', delay = 0, scrollDepth = false, cardReveal = false }: { children: React.ReactNode; className?: string; delay?: number; scrollDepth?: boolean; cardReveal?: boolean }) {
@@ -259,16 +260,69 @@ function Reveal({ children, className = '', delay = 0, scrollDepth = false, card
   const classes = [className, cardReveal ? 'home-program-card-reveal' : '', cardRevealed ? 'is-revealed' : ''].filter(Boolean).join(' ');
   return <motion.div className={classes} initial={initial} whileInView={visible} viewport={{ once: true, amount: .16 }} onAnimationStart={() => { if (cardReveal) setCardRevealed(true); }} transition={{ duration: cardReveal ? .82 : scrollDepth ? .85 : .7, delay, ease: [.2, .7, .25, 1] }}>{children}</motion.div>;
 }
-function Header({ detail = false, landing = false }: { detail?: boolean; landing?: boolean }) {
+function Header({ detail = false }: { detail?: boolean }) {
   const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
+  const [schoolMenuOpen, setSchoolMenuOpen] = useState(false); const [collegeMenuOpen, setCollegeMenuOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState(window.location.hash);
   React.useEffect(() => { const fn = () => setScrolled(window.scrollY > 20); window.addEventListener('scroll', fn, { passive: true }); return () => window.removeEventListener('scroll', fn); }, []);
+  React.useEffect(() => { const fn = () => setActiveHash(window.location.hash); window.addEventListener('hashchange', fn); return () => window.removeEventListener('hashchange', fn); }, []);
   const homeHref = (href: string) => href.startsWith('/#') || href.startsWith('/') ? href : detail ? `/${href}` : href;
+  const currentPage = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isActive = (label: string, href: string) => {
+    if (href.startsWith('/#')) {
+      const schoolRoute = label === 'School Programs' && currentPage.startsWith('/school-programs');
+      const collegeRoute = label === 'College Programs' && currentPage.startsWith('/college-programs');
+      const homePage = label === 'Home' && currentPage === '/' && !activeHash;
+      return activeHash === href.slice(1) || schoolRoute || collegeRoute || homePage;
+    }
+    return currentPage === href || currentPage.startsWith(`${href}/`);
+  };
   return <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
     <a className="wordmark" href={homeHref('#home')} aria-label="Stackenzo EdTech home"><span className="brand-mark">S<span>.</span></span><span>stackenzo<small>EDTECH</small></span></a>
-    <nav className="desktop-nav" aria-label="Main navigation">{navItems.map(([label, href]) => <a key={label} href={homeHref(href)}>{label}</a>)}</nav>
-    <a className="button button-small button-light nav-cta" href={detail ? landing ? '/#contact' : '#registration' : '#contact'}>Enquire now <ArrowUpRight size={15} /></a>
+    <nav className="desktop-nav" aria-label="Main navigation">{navItems.map(([label, href]) => {
+      if (label === 'School Programs' || label === 'College Programs') {
+        const school = label === 'School Programs';
+        const programs = school ? schoolPrograms : collegePrograms;
+        const directoryHref = school ? '/school-programs' : '/college-programs';
+        const menuOpen = school ? schoolMenuOpen : collegeMenuOpen;
+        const setMenuOpen = school ? setSchoolMenuOpen : setCollegeMenuOpen;
+        const selected = isActive(label, href);
+        return <div className={`desktop-nav-dropdown${selected ? ' is-current' : ''}${menuOpen ? ' is-open' : ''}`} key={label}>
+          <a className="desktop-nav-dropdown-link" aria-current={selected ? 'page' : undefined} href={homeHref(href)}>{label}</a>
+          <button className="desktop-nav-dropdown-toggle" type="button" aria-label={`Open ${label} menu`} aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}><ChevronDown size={13} /></button>
+          <div className="desktop-nav-dropdown-menu">
+            <a href={directoryHref} aria-current={currentPage === directoryHref ? 'page' : undefined}>All {label.toLowerCase()}</a>
+            {programs.map((program) => <a href={`${directoryHref}/${program.slug}`} aria-current={currentPage === `${directoryHref}/${program.slug}` ? 'page' : undefined} key={program.slug}>{program.title}</a>)}
+          </div>
+        </div>;
+      }
+      const selected = isActive(label, href);
+      return <a className={selected ? 'is-active' : ''} aria-current={selected ? 'page' : undefined} key={label} href={homeHref(href)} onClick={() => { if (href.startsWith('/#')) setActiveHash(href.slice(1)); }}>{label}</a>;
+    })}</nav>
+    <a className="button button-small button-light nav-cta" href="#contact">Enquire now <ArrowUpRight size={15} /></a>
     <button className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button>
-    <div className={`mobile-nav ${open ? 'mobile-nav-open' : ''}`} aria-hidden={!open}>{navItems.map(([label, href]) => <a key={label} href={homeHref(href)} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={16} /></a>)}<a className="button button-light" href={detail ? landing ? '/#contact' : '#registration' : '#contact'} onClick={() => setOpen(false)}>Enquire now <ArrowUpRight size={16} /></a></div>
+    <div className={`mobile-nav ${open ? 'mobile-nav-open' : ''}`} aria-hidden={!open}>{navItems.map(([label, href]) => {
+      if (label === 'School Programs' || label === 'College Programs') {
+        const school = label === 'School Programs';
+        const programs = school ? schoolPrograms : collegePrograms;
+        const directoryHref = school ? '/school-programs' : '/college-programs';
+        const menuOpen = school ? schoolMenuOpen : collegeMenuOpen;
+        const setMenuOpen = school ? setSchoolMenuOpen : setCollegeMenuOpen;
+        const selected = isActive(label, href);
+        return <div className="mobile-nav-dropdown" key={label}>
+          <div className="mobile-nav-dropdown-row">
+            <a className={`mobile-nav-dropdown-link${selected ? ' is-active' : ''}`} aria-current={selected ? 'page' : undefined} href={homeHref(href)} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={15} /></a>
+            <button type="button" className="mobile-nav-dropdown-toggle" aria-label={`Open ${label} menu`} aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}><ChevronDown size={15} /></button>
+          </div>
+          {menuOpen && <div className="mobile-nav-submenu">
+            <a href={directoryHref} aria-current={currentPage === directoryHref ? 'page' : undefined} onClick={() => setOpen(false)}>All {label.toLowerCase()}</a>
+            {programs.map((program) => <a href={`${directoryHref}/${program.slug}`} aria-current={currentPage === `${directoryHref}/${program.slug}` ? 'page' : undefined} key={program.slug} onClick={() => setOpen(false)}>{program.title}<ArrowUpRight size={14} /></a>)}
+          </div>}
+        </div>;
+      }
+      const selected = isActive(label, href);
+      return <a className={selected ? 'is-active' : ''} aria-current={selected ? 'page' : undefined} key={label} href={homeHref(href)} onClick={() => { if (href.startsWith('/#')) setActiveHash(href.slice(1)); setOpen(false); }}>{label}<ArrowUpRight size={16} /></a>;
+    })}<a className="button button-light" href="#contact" onClick={() => setOpen(false)}>Enquire now <ArrowUpRight size={16} /></a></div>
   </header>;
 }
 function Eyebrow({ children }: { children: React.ReactNode }) { return <div className="eyebrow"><span className="eyebrow-dot" />{children}</div>; }
@@ -374,7 +428,6 @@ function Hero() {
         <source src="/assets/homepage-learning-journey.mp4" type="video/mp4" />
       </video>
       <div className="hero-edtech-vignette" />
-      <div className="hero-edtech-label hero-edtech-label-ai"><i />AI · ROBOTICS · ENGINEERING</div>
       <div className="hero-edtech-caption">SENSING <span>→</span> THINKING <span>→</span> BUILDING</div>
     </div>
     <div className="hero-copy"><motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }}><Eyebrow>EDTECH</Eyebrow></motion.div>
@@ -391,12 +444,102 @@ function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: Reac
   return <div className="section-heading"><div><Eyebrow>{eyebrow}</Eyebrow><h2>{title}</h2></div>{text && <p>{text}</p>}</div>;
 }
 function ProgramCards() {
-  return <section className="programs section-wrap" id="programs"><SectionHeading eyebrow="Learning, made tangible" title={<>Curiosity becomes<br /><em>creation.</em></>} text="Explore practical technology learning for schools and colleges." />
+  return <section className="programs section-wrap" id="programs"><div className="section-heading programs-section-heading">
+    <div><Eyebrow>Learning, made tangible</Eyebrow><h2>Curiosity becomes<br /><em>creation.</em></h2></div>
+    <aside className="programs-heading-aside"><p>Explore practical technology learning for schools and colleges.</p><div className="programs-heading-paths" aria-label="Available learning pathways"><div><strong>{String(schoolPrograms.length).padStart(2, '0')}</strong><span>School programs</span></div><div><strong>{String(collegePrograms.length).padStart(2, '0')}</strong><span>College programs</span></div><div><strong>{String(courseCategories.length).padStart(2, '0')}</strong><span>Course areas</span></div></div></aside>
+  </div>
     <div className="program-grid">
       <Reveal cardReveal delay={.04}><article className="program-card school-card home-program-card" id="schools"><div className="program-image"><img src="/assets/school-programs-stem-robotics.png" alt="School students collaborating to build and test a STEM robotics rover" loading="lazy" /><div className="image-wash" /><div className="program-icon"><School size={21} /></div></div><div className="program-content school-program-content"><div><span className="micro-label">SCHOOL PROGRAMS</span><h3>Practical learning.<br /><em>Built for curious minds.</em></h3><p>Select a program to explore its full details.</p></div><nav className="school-program-links" aria-label="School programs">{schoolPrograms.map((program) => <a key={program.slug} href={`/school-programs/${program.slug}`}><span>{program.title}</span><ArrowRight size={15} /></a>)}</nav></div></article></Reveal>
       <Reveal cardReveal delay={.16}><article className="program-card college-card home-program-card" id="colleges"><div className="program-image"><img src={photo('photo-1581092921461-eab62e97a780', 1200)} alt="Electronics components arranged for a practical technology project" loading="lazy" /><div className="image-wash" /><div className="program-icon"><Cpu size={21} /></div></div><div className="program-content school-program-content college-program-content"><div><span className="micro-label">COLLEGE PROGRAMS</span><h3>Learn the system.<br /><em>Shape what’s next.</em></h3><p>Select a program to explore its full details.</p></div><nav className="school-program-links" aria-label="College programs">{collegePrograms.map((program) => <a key={program.slug} href={`/college-programs/${program.slug}`}><span>{program.title}</span><ArrowRight size={15} /></a>)}</nav></div></article></Reveal>
     </div>
     <div className="home-directory-links"><a href="/school-programs">All school programs <ArrowUpRight size={15} /></a><a href="/college-programs">All college programs <ArrowUpRight size={15} /></a><a href="/courses">Browse all courses <ArrowUpRight size={15} /></a></div>
+  </section>;
+}
+type ContentImage = { src: string; alt: string; caption: string; category?: string };
+const ultrasonicProjectImages: ContentImage[] = [
+  { src: '/assets/stackenzo-stem-robotics-kit.png', alt: 'Ultrasonic sensor mounted on a two-wheel robotics rover kit', caption: 'Ultrasonic sensor rover kit' },
+  { src: '/assets/school-programs-stem-robotics.png', alt: 'Students assembling and testing a robotics rover', caption: 'Building and testing the rover' },
+  { src: '/assets/hero-students-edtech.png', alt: 'Learners collaborating around a sensor-based robotics project', caption: 'Collaborative robotics learning' },
+];
+const ultrasonicProject = {
+  title: 'Ultrasonic Object Avoidance Robot',
+  category: 'Robotics · School project',
+  description: 'A guided mobile-robot project that uses ultrasonic distance readings to detect an obstacle and change the rover’s movement.',
+  components: Object.values(componentNotes),
+  workingPrinciple: 'The ultrasonic sensor measures the distance ahead and passes readings to the microcontroller. The control logic uses those readings to decide whether the path is clear; when an obstacle is detected, it changes the motor commands so the rover can turn away and continue moving.',
+  images: ultrasonicProjectImages,
+};
+const projectImpactNumbers = { projects: 150, schools: 30, students: 1200 };
+function MediaLightbox({ images, activeIndex, onChange, onClose }: { images: ContentImage[]; activeIndex: number; onChange: (index: number) => void; onClose: () => void }) {
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+      if (event.key === 'ArrowLeft') onChange((activeIndex + images.length - 1) % images.length);
+      if (event.key === 'ArrowRight') onChange((activeIndex + 1) % images.length);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeIndex, images.length, onChange, onClose]);
+  const image = images[activeIndex];
+  return <div className="media-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <button className="lightbox-close" type="button" onClick={onClose} aria-label="Close image preview"><X /></button>
+    {images.length > 1 && <button className="lightbox-arrow lightbox-previous" type="button" onClick={() => onChange((activeIndex + images.length - 1) % images.length)} aria-label="Previous image"><ArrowRight /></button>}
+    <figure className="lightbox-figure"><img src={image.src} alt={image.alt} /><figcaption>{image.caption}</figcaption></figure>
+    {images.length > 1 && <button className="lightbox-arrow lightbox-next" type="button" onClick={() => onChange((activeIndex + 1) % images.length)} aria-label="Next image"><ArrowRight /></button>}
+  </div>;
+}
+function Projects() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeImage, setActiveImage] = useState<number | null>(null);
+  const stats = [
+    { value: projectImpactNumbers.projects, label: 'Projects delivered' },
+    { value: projectImpactNumbers.schools, label: 'Schools reached', suffix: '' },
+    { value: projectImpactNumbers.students, label: 'Students trained' },
+  ];
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && activeImage === null) setIsOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeImage, isOpen]);
+  return <section className="projects-section section-wrap" id="projects">
+    <div className="section-heading projects-section-heading">
+      <div><Eyebrow>Built through practice</Eyebrow><h2>Projects with<br /><em>a purpose.</em></h2><p>Explore a documented hands-on robotics project and how its sensing, control, and movement work together.</p></div>
+      <aside className="project-impact" aria-label="Stackenzo project impact">
+        {stats.map((stat) => <div key={stat.label}><strong><AnimatedCount value={stat.value} suffix={stat.suffix} /></strong><span>{stat.label}</span></div>)}
+      </aside>
+    </div>
+    <article className="project-card">
+      <div className="project-card-image">
+        <img className="project-image" src={ultrasonicProject.images[0].src} alt={ultrasonicProject.images[0].alt} loading="lazy" />
+        <div className="project-card-overlay"><button type="button" onClick={() => setIsOpen(true)}>View project details <ArrowUpRight size={17} /></button></div>
+      </div>
+      <div className="project-card-copy"><div><span className="project-kicker">{ultrasonicProject.category}</span><h3>{ultrasonicProject.title}</h3><p>{ultrasonicProject.description}</p></div><button className="project-detail-link" type="button" onClick={() => setIsOpen(true)}>Explore the project <ArrowRight size={17} /></button></div>
+    </article>
+    {isOpen && <div className="project-dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setIsOpen(false); }}>
+      <section className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
+        <button className="project-dialog-close" type="button" onClick={() => setIsOpen(false)} aria-label="Close project details"><X /></button>
+        <div className="project-dialog-heading"><span className="project-kicker">{ultrasonicProject.category}</span><h2 id="project-dialog-title">{ultrasonicProject.title}</h2><p>{ultrasonicProject.description}</p></div>
+        <div className="project-dialog-content">
+          <section><h3>Components</h3><ul className="project-components">{ultrasonicProject.components.map((component) => <li key={component.label}><strong>{component.label}</strong><span>{component.parts}</span></li>)}</ul></section>
+          <section className="project-working"><h3>Working principle</h3><p>{ultrasonicProject.workingPrinciple}</p></section>
+          <section className="project-dialog-gallery"><h3>Project images</h3><div>{ultrasonicProject.images.map((image, index) => <button type="button" key={image.src} onClick={() => setActiveImage(index)} aria-label={`View image: ${image.caption}`}><img src={image.src} alt={image.alt} /><span>{image.caption}</span></button>)}</div></section>
+        </div>
+      </section>
+    </div>}
+    {activeImage !== null && <MediaLightbox images={ultrasonicProject.images} activeIndex={activeImage} onChange={setActiveImage} onClose={() => setActiveImage(null)} />}
   </section>;
 }
 function ProgramDetailPage({ program, level = 'school' }: { program: SchoolProgram; level?: 'school' | 'college' }) {
@@ -463,6 +606,7 @@ function ProgramDetailPage({ program, level = 'school' }: { program: SchoolProgr
       <section className="program-flow-section program-registration" id="registration"><div><ProgramSectionHeading label="START A CONVERSATION" title={content.enquiryTitle} text={content.enquiryText} /><p className="registration-format"><span>FORMAT</span>{program.format}</p></div><ProgramEnquiryForm program={program} content={content} /></section>
       <section className="program-final-cta"><div><Eyebrow>Learn · Build · Innovate</Eyebrow><h2>Ready to bring this to your <em>{college ? 'institution?' : 'school?'}</em></h2><p>Start with a conversation about your learners, goals, and program requirements.</p></div><a className="button button-accent" href="#registration">{content.submitLabel} <ArrowUpRight size={16} /></a></section>
     </section>
+    <Contact selectedProgram={program.title} />
   </main><Footer detail /></>;
 }
 function ProgramGallery({ items, images }: { items: string[]; images: string[] }) {
@@ -543,7 +687,7 @@ function ProgramDirectoryPage({ college = false }: { college?: boolean }) {
     ? 'Industry-oriented learning for college students: explore technical training, internships, hackathons, and faculty development.'
     : 'Hands-on technology experiences that help school students explore, make, and understand the world around them.';
   useEffect(() => { document.title = `${title} | Stackenzo EdTech`; return () => { document.title = 'Stackenzo EdTech | Robotics, AI and Practical Technology Learning'; }; }, [title]);
-  return <><Header detail landing /><main className={`directory-page ${college ? 'college-programs-directory' : 'school-programs-directory'}`}>
+  return <><Header detail /><main className={`directory-page ${college ? 'college-programs-directory' : 'school-programs-directory'}`}>
     <section className={`program-detail-hero directory-hero ${college ? 'college-directory-hero' : 'school-directory-hero'}`}><div className="section-wrap program-detail-hero-inner"><a className="program-back-link" href="/#home"><ArrowRight size={15} /> Stackenzo home</a><div className="program-detail-copy"><Eyebrow>Stackenzo · practical technology learning</Eyebrow><h1>{title}</h1><p className="program-detail-tagline">{college ? 'Learn deeply. Build confidently. Prepare for what’s next.' : 'Discover technology. Make ideas real. Learn by doing.'}</p><p className="program-detail-description">{description}</p><a className="button button-accent" href="#program-directory">Explore {college ? 'college' : 'school'} programs <ArrowDown size={15} /></a></div>{college ? <><CollegeInnovationVisual /><div className="college-hero-story"><div className="college-story-intro"><Eyebrow>Applied learning</Eyebrow><h2>From knowledge<br />to <em>impact.</em></h2><p>College programs connect technical learning with projects, collaboration, and the work ahead.</p></div><div className="college-story-list"><Reveal scrollDepth delay={.04}><article className="college-story-step"><div><h3>Explore</h3><p>See how emerging technologies connect with your field and future opportunities.</p></div></article></Reveal><Reveal scrollDepth delay={.1}><article className="college-story-step"><div><h3>Apply</h3><p>Build practical skills through technical workshops, projects, and internships.</p></div></article></Reveal><Reveal scrollDepth delay={.16}><article className="college-story-step"><div><h3>Collaborate</h3><p>Work with peers, mentors, and faculty to solve challenges through hackathons.</p></div></article></Reveal><Reveal scrollDepth delay={.22}><article className="college-story-step"><div><h3>Grow</h3><p>Share expertise and support better learning through faculty development.</p></div></article></Reveal></div><a className="college-story-link" href="#program-directory">See all five college programs <ArrowDown size={15} /></a></div></> : <><SchoolRoverVisual /><div className="school-hero-story"><div className="school-story-intro"><Eyebrow>Learning by doing</Eyebrow><h2>From curiosity<br />to <em>creation.</em></h2><p>School programs turn big ideas into practical experiences students can explore together.</p></div><div className="school-story-list"><Reveal scrollDepth delay={.04}><article className="school-story-step"><div><h3>Explore</h3><p>Discover AI, robotics, electronics, and the technology shaping everyday life.</p></div></article></Reveal><Reveal scrollDepth delay={.1}><article className="school-story-step"><div><h3>Build</h3><p>Work with real components, simple code, and hands-on STEM activities.</p></div></article></Reveal><Reveal scrollDepth delay={.16}><article className="school-story-step"><div><h3>Test and improve</h3><p>Try ideas, learn from what happens, and make each project work better.</p></div></article></Reveal><Reveal scrollDepth delay={.22}><article className="school-story-step"><div><h3>Share what you made</h3><p>Explain the thinking behind a project and show how it works.</p></div></article></Reveal></div><a className="school-story-link" href="#program-directory">See all six school programs <ArrowDown size={15} /></a></div></>}</div></section>
     <section ref={directoryRef} className={`directory-content section-wrap ${college ? '' : 'school-programs-parallax-section'}`} id="program-directory">
       {!college && <motion.div className="school-parallax-backdrop" style={reduce ? undefined : { y: parallaxBack }} aria-hidden="true"><span>SCHOOL</span><i>LEARN · BUILD · INSPIRE</i></motion.div>}
@@ -562,21 +706,21 @@ function ProgramDirectoryPage({ college = false }: { college?: boolean }) {
           </article>;
           return <motion.div key={program.slug} className={`school-feature-reveal ${index % 2 ? 'is-reversed' : ''}`} initial={reduce ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .8, ease: [.5, 0, 0, 1] }}>{card}</motion.div>;
         })}</div>
-      <div className="directory-bottom-cta"><div><Eyebrow>Plan a learning experience</Eyebrow><h2>Have a group in mind?</h2><p>Share the institution, learners, and technology goals. We can help you find the right program.</p></div><a className="button button-accent" href="/#contact">Enquire with Stackenzo <ArrowUpRight size={16} /></a></div>
+      <div className="directory-bottom-cta"><div><Eyebrow>Plan a learning experience</Eyebrow><h2>Have a group in mind?</h2><p>Share the institution, learners, and technology goals. We can help you find the right program.</p></div><a className="button button-accent" href="#contact">Enquire with Stackenzo <ArrowUpRight size={16} /></a></div>
       </div>
-    </section>
+    </section><Contact />
   </main><Footer detail /></>;
 }
 function CourseDirectoryPage() {
   useEffect(() => { document.title = 'Courses | Stackenzo EdTech'; return () => { document.title = 'Stackenzo EdTech | Robotics, AI and Practical Technology Learning'; }; }, []);
-  return <><Header detail landing /><main className="directory-page">
+  return <><Header detail /><main className="directory-page">
     <section className="program-detail-hero directory-hero course-directory-hero"><div className="section-wrap program-detail-hero-inner">
       <a className="program-back-link" href="/#home"><ArrowRight size={15} /> Stackenzo home</a>
       <div className="program-detail-copy"><Eyebrow>Stackenzo · practical skills and projects</Eyebrow><h1>Courses</h1><p className="program-detail-tagline">Build your skills, one real project at a time.</p><p className="program-detail-description">Explore 11 technology areas, from AI and robotics to electronics, software, and Industry 4.0. Open a category to see its course options and learning details.</p><a className="button button-accent" href="#course-categories">Browse course areas <ArrowDown size={15} /></a></div>
       <CourseLearningVisual />
       <div className="course-hero-story"><div className="course-story-intro"><Eyebrow>Learning through practice</Eyebrow><h2>From curiosity<br />to <em>capability.</em></h2><p>Courses connect emerging technologies with the practical skills to make ideas work.</p></div><div className="course-story-list"><Reveal scrollDepth delay={.04}><article className="course-story-step"><div><h3>Explore</h3><p>Choose a path in AI, robotics, software, or another technology area.</p></div></article></Reveal><Reveal scrollDepth delay={.1}><article className="course-story-step"><div><h3>Understand</h3><p>Build strong foundations in concepts, tools, and working principles.</p></div></article></Reveal><Reveal scrollDepth delay={.16}><article className="course-story-step"><div><h3>Build</h3><p>Apply what you learn through guided practice and real projects.</p></div></article></Reveal><Reveal scrollDepth delay={.22}><article className="course-story-step"><div><h3>Move forward</h3><p>Grow your confidence, project experience, and readiness for industry.</p></div></article></Reveal></div><a className="course-story-link" href="#course-categories">Explore all 11 course areas <ArrowDown size={15} /></a></div>
     </div></section>
-    <div id="course-categories" className="directory-course-list"><CourseCatalogue /></div><section className="directory-bottom-cta section-wrap"><div><Eyebrow>Find your next step</Eyebrow><h2>Need help choosing?</h2><p>Tell us what you want to learn, and Stackenzo can help identify a suitable course.</p></div><a className="button button-accent" href="/#contact">Ask about courses <ArrowUpRight size={16} /></a></section>
+    <div id="course-categories" className="directory-course-list"><CourseCatalogue /></div><section className="directory-bottom-cta section-wrap"><div><Eyebrow>Find your next step</Eyebrow><h2>Need help choosing?</h2><p>Tell us what you want to learn, and Stackenzo can help identify a suitable course.</p></div><a className="button button-accent" href="#contact">Ask about courses <ArrowUpRight size={16} /></a></section><Contact />
   </main><Footer detail /></>;
 }
 function CourseCategoryPage({ category }: { category: CourseCategory }) {
@@ -635,9 +779,10 @@ function CourseCategoryPage({ category }: { category: CourseCategory }) {
       <section className="program-flow-section program-registration" id="registration"><div><ProgramSectionHeading label="COURSE ENQUIRY" title={registration.enquiryTitle} text={registration.enquiryText} /><p className="registration-format"><span>LEARNING MODES</span>Online · Offline (depending on course requirements)</p></div><ProgramEnquiryForm program={{ title: category.title }} content={registration} /></section>
       <section className="program-final-cta"><div><Eyebrow>Learn · Explore · Practice · Develop</Eyebrow><h2>Find the course that fits your <em>next step.</em></h2><p>Tell us what you’re interested in, and we’ll help you identify a suitable course.</p></div><a className="button button-accent" href="#registration">Register interest <ArrowUpRight size={16} /></a></section>
     </section>
+    <Contact selectedProgram={category.title} />
   </main><Footer detail /></>;
 }
-function AnimatedCount({ value }: { value: number }) {
+function AnimatedCount({ value, suffix = '+' }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: .6 });
   const reduceMotion = useReducedMotion();
@@ -657,12 +802,13 @@ function AnimatedCount({ value }: { value: number }) {
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [inView, reduceMotion, value]);
-  return <span ref={ref} aria-label={`${value.toLocaleString()} plus`}>{count.toLocaleString()}<span aria-hidden="true">+</span></span>;
+  const spokenCount = `${value.toLocaleString()}${suffix === '+' ? ' plus' : suffix ? ` ${suffix}` : ''}`;
+  return <span ref={ref} aria-label={spokenCount}>{count.toLocaleString()}{suffix && <span aria-hidden="true">{suffix}</span>}</span>;
 }
 function Impact() {
   const stats = [
-    { value: 1200, label: 'Students trained', note: 'Empowering future innovators', icon: <Users /> },
-    { value: 150, label: 'Projects delivered', note: 'Successful implementations', icon: <PackageCheck /> },
+    { value: projectImpactNumbers.students, label: 'Students trained', note: 'Empowering future innovators', icon: <Users /> },
+    { value: projectImpactNumbers.projects, label: 'Projects delivered', note: 'Successful implementations', icon: <PackageCheck /> },
     { value: 80, label: 'Workshops conducted', note: 'Hands-on learning experiences', icon: <BriefcaseBusiness /> },
     { value: 3000, label: 'Community members', note: 'Growing tech community', icon: <Globe2 /> },
   ];
@@ -678,20 +824,37 @@ function Team() {
   ];
   return <section className="team section-wrap" id="team"><Reveal><SectionHeading eyebrow="People behind the work" title={<>Meet the<br /><em>team.</em></>} text="A small team connecting technology, research, and hands-on learning." /></Reveal><div className="team-grid">{members.map((member, index) => <Reveal key={member.name} delay={index * .1}><article className="team-card"><div className={`team-portrait ${member.tone}`} aria-hidden="true"><span>{member.initials}</span><i /><b /></div><div className="team-info"><span className="team-kicker">STACKENZO · LEADERSHIP</span><h3>{member.name}</h3><span className="team-role">{member.role}</span><p>{member.bio}</p></div></article></Reveal>)}</div></section>;
 }
-function Contact() {
+function AboutPage() {
+  useEffect(() => { document.title = 'About Stackenzo | Practical Technology Learning'; }, []);
+  return <><Header detail /><main className="about-page">
+    <section className="about-intro section-wrap"><div className="about-intro-copy"><Eyebrow>About Stackenzo</Eyebrow><h1>Learning that turns<br />curiosity into <em>capability.</em></h1><p>Stackenzo brings education, research, and emerging technology together through practical learning and real-world implementation. We help learners explore ideas, work with technology, and build with purpose.</p><a className="button button-accent" href="/#programs">Explore our programs <ArrowUpRight size={16} /></a></div><div className="about-intro-image"><img src="/assets/hero-students-edtech.png" alt="Students and an educator collaborating on a robotics project" /></div></section>
+    <VisionMission /><Team />
+    <section className="about-next-step section-wrap"><div><Eyebrow>Learn · Build · Inspire</Eyebrow><h2>Make room for<br /><em>what’s possible.</em></h2></div><a className="button button-light" href="#contact">Start a conversation <ArrowUpRight size={16} /></a></section>
+    <Contact />
+  </main><Footer detail /></>;
+}
+function OfficialPhoneLinks({ className = '' }: { className?: string }) {
+  const phoneNumber = contactConfig.phoneNumber;
+  const phoneDigits = phoneNumber?.replace(/\D/g, '');
+  if (!phoneNumber || !phoneDigits) return null;
+  const callNumber = phoneNumber.replace(/[^\d+]/g, '');
+  return <span className={className}><a href={`tel:${callNumber}`}>{phoneNumber} <ArrowUpRight size={14} /></a><a href={`https://wa.me/${phoneDigits}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={14} /></a></span>;
+}
+function Contact({ selectedProgram }: { selectedProgram?: string }) {
   const [message, setMessage] = useState(''); const [mailto, setMailto] = useState('');
-  const requestedProgram = new URLSearchParams(window.location.search).get('program') ?? '';
+  const requestedProgram = selectedProgram || new URLSearchParams(window.location.search).get('program') || '';
   function submit(event: React.FormEvent<HTMLFormElement>) { event.preventDefault(); const form = new FormData(event.currentTarget); const name = String(form.get('name') || '').trim(); const email = String(form.get('email') || '').trim(); const subject = encodeURIComponent(`Program enquiry — ${name}`); const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nMobile: ${form.get('phone')}\nOrganization: ${form.get('organization')}\nOrganization type: ${form.get('type')}\nInterested program: ${form.get('program')}\n\n${form.get('message')}`); setMailto(`mailto:hello@stackenzo.com?subject=${subject}&body=${body}`); setMessage('Your email draft is ready. It will be sent only if you choose Send in your email app.'); }
-  return <section className="contact section-wrap" id="contact"><div className="contact-intro"><Eyebrow>Start a conversation</Eyebrow><h2>Let’s build the<br />next generation of<br /><em>innovators.</em></h2><p>Discuss a school or college program, a workshop, or a practical technology collaboration.</p><div className="contact-details"><a href="mailto:hello@stackenzo.com">hello@stackenzo.com <ArrowUpRight size={14} /></a><a href="tel:+919247577906">+91 92475 77906 <ArrowUpRight size={14} /></a><span>Nellore, Andhra Pradesh, India</span></div></div>
+  return <section className="contact section-wrap" id="contact"><div className="contact-intro"><Eyebrow>Start a conversation</Eyebrow><h2>Let’s build the<br />next generation of<br /><em>innovators.</em></h2><p>Discuss a school or college program, a workshop, or a practical technology collaboration.</p><div className="contact-details"><a href="mailto:hello@stackenzo.com">hello@stackenzo.com <ArrowUpRight size={14} /></a><OfficialPhoneLinks className="contact-phone-links" /><span>Nellore, Andhra Pradesh, India</span></div></div>
     <form className="enquiry-form" onSubmit={submit}><div className="form-head"><h3>{requestedProgram ? `Enquire about ${requestedProgram}` : 'Tell us what you’re exploring.'}</h3><p>We’ll point you in the right direction.</p></div><div className="form-grid"><label>Full name<input name="name" autoComplete="name" required placeholder="Your name" /></label><label>Email address<input type="email" name="email" autoComplete="email" required placeholder="you@example.com" /></label><label>Mobile number<input name="phone" type="tel" autoComplete="tel" pattern="[+0-9 ()-]{7,18}" title="Enter a valid phone number" placeholder="+91" /></label><label>Organization name<input name="organization" autoComplete="organization" placeholder="School, college, or company" /></label><label>Organization type<span className="select-wrap"><select name="type" required defaultValue=""><option value="" disabled>Select one</option><option>School</option><option>College</option><option>Individual Student</option><option>Educational Institution</option><option>Other</option></select><ChevronDown size={16} /></span></label><label>Interested program<span className="select-wrap"><select name="program" required defaultValue={requestedProgram}><option value="" disabled>Select a topic</option>{schoolPrograms.map((program) => <option key={program.slug} value={program.title}>{program.title}</option>)}{collegePrograms.map((program) => <option key={program.slug} value={program.title}>{program.title}</option>)}{courseCategories.map((category) => <option key={category.slug} value={category.title}>{category.title} courses</option>)}<option>Workshop or partnership</option></select><ChevronDown size={16} /></span></label><label className="form-wide">What would you like to explore?<textarea name="message" rows={3} required placeholder="A little about your goals, group, or idea…" /></label></div><div className="form-submit-row"><button className="button button-light" type="submit">Prepare enquiry <ArrowUpRight size={16} /></button><span>Opens a draft addressed to Stackenzo. Nothing is sent from this page.</span></div>{message && <div className="form-status" role="status"><Check size={16} />{message} <a href={mailto}>Open email draft <ArrowUpRight size={14} /></a></div>}</form>
   </section>;
 }
 function Footer({ detail = false }: { detail?: boolean }) {
   const homeHref = (href: string) => href.startsWith('/#') || href.startsWith('/') ? href : detail ? `/${href}` : href;
-  return <footer className="footer"><div className="footer-top"><a className="wordmark" href={homeHref('/#home')}><span className="brand-mark">S<span>.</span></span><span>stackenzo<small>EDTECH</small></span></a><p>Learn. Build. Innovate.</p><a className="back-top" href={homeHref('/#home')}>Back to top <ArrowUpRight size={14} /></a></div><div className="footer-main"><div className="footer-location"><span>NELLORE, ANDHRA PRADESH</span><p>Practical learning.<br />Ideas that move.</p></div><div className="footer-links"><div><span>EXPLORE</span><a href="/school-programs">School programs</a><a href="/college-programs">College programs</a><a href="/courses">Courses</a><a href={homeHref('/#contact')}>Workshop enquiries</a></div><div><span>STACKENZO</span><a href="https://www.stackenzo.com/About" target="_blank" rel="noreferrer">About us</a><a href={homeHref('/#contact')}>Contact</a><a href="https://www.stackenzo.com/Privacy" target="_blank" rel="noreferrer">Privacy policy</a><a href="https://www.stackenzo.com/Terms" target="_blank" rel="noreferrer">Terms & conditions</a></div><div><span>FOLLOW</span><a href="https://www.instagram.com/stackenzo" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} /></a><a href="https://www.linkedin.com/company/stackenzo" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a><a href="https://www.facebook.com/stackenzo" target="_blank" rel="noreferrer">Facebook <ArrowUpRight size={13} /></a><a href="https://x.com/Stackenzo" target="_blank" rel="noreferrer">X <ArrowUpRight size={13} /></a></div></div></div><div className="footer-bottom"><span>© 2026 Stackenzo EdTech</span><span>Built for the curious.</span><a href="https://www.stackenzo.com" target="_blank" rel="noreferrer">A Stackenzo initiative <ArrowUpRight size={12} /></a></div></footer>;
+  return <footer className="footer"><div className="footer-top"><a className="wordmark" href={homeHref('/#home')}><span className="brand-mark">S<span>.</span></span><span>stackenzo<small>EDTECH</small></span></a><p>Learn. Build. Innovate.</p><a className="back-top" href={homeHref('/#home')}>Back to top <ArrowUpRight size={14} /></a></div><div className="footer-main"><div className="footer-location"><span>NELLORE, ANDHRA PRADESH</span><p>Practical learning.<br />Ideas that move.</p></div><div className="footer-links"><div><span>EXPLORE</span><a href="/school-programs">School programs</a><a href="/college-programs">College programs</a><a href="/courses">Courses</a><a href="/#projects">Projects</a><a href="#contact">Workshop enquiries</a></div><div><span>STACKENZO</span><a href="/about">About us</a><a href="#contact">Contact</a><OfficialPhoneLinks className="footer-phone-links" /><a href="https://www.stackenzo.com/Privacy" target="_blank" rel="noreferrer">Privacy policy</a><a href="https://www.stackenzo.com/Terms" target="_blank" rel="noreferrer">Terms & conditions</a></div><div><span>FOLLOW</span><a href="https://www.instagram.com/stackenzo" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} /></a><a href="https://www.linkedin.com/company/stackenzo" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a><a href="https://www.facebook.com/stackenzo" target="_blank" rel="noreferrer">Facebook <ArrowUpRight size={13} /></a><a href="https://x.com/Stackenzo" target="_blank" rel="noreferrer">X <ArrowUpRight size={13} /></a></div></div></div><div className="footer-bottom"><span>© 2026 Stackenzo EdTech</span><span>Built for the curious.</span><a href="https://www.stackenzo.com" target="_blank" rel="noreferrer">A Stackenzo initiative <ArrowUpRight size={12} /></a></div></footer>;
 }
 function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/about') return <AboutPage />;
   if (path === '/school-programs') return <SceneExperienceProvider><ProgramDirectoryPage /></SceneExperienceProvider>;
   if (path === '/college-programs') return <ProgramDirectoryPage college />;
   if (path === '/courses') return <CourseDirectoryPage />;
@@ -701,7 +864,7 @@ function App() {
   if (collegeProgram) return <ProgramDetailPage program={collegeProgram} level="college" />;
   const program = schoolPrograms.find((item) => path === `/school-programs/${item.slug}`);
   if (program) return <ProgramDetailPage program={program} />;
-  return <SceneExperienceProvider><><Header /><main><Hero /><ProgramCards /><CourseCatalogue /><Impact /><VisionMission /><Team /><section className="partner-cta"><div className="partner-noise" /><div className="section-wrap partner-content"><Eyebrow>For schools · colleges · collaborators</Eyebrow><h2>Make room for<br /><em>what’s possible.</em></h2><p>Let’s talk about practical technology learning, workshops, or a partnership with Stackenzo.</p><div><a className="button button-light" href="#contact">Discuss a partnership <ArrowUpRight size={16} /></a><a className="button button-outline" href="#contact">Request program information <ArrowUpRight size={16} /></a></div></div><span className="partner-orbit" /></section><Contact /></main><Footer /></></SceneExperienceProvider>;
+  return <SceneExperienceProvider><><Header /><main><Hero /><ProgramCards /><Projects /><CourseCatalogue /><Impact /><VisionMission /><Team /><section className="partner-cta"><div className="partner-noise" /><div className="section-wrap partner-content"><Eyebrow>For schools · colleges · collaborators</Eyebrow><h2>Make room for<br /><em>what’s possible.</em></h2><p>Let’s talk about practical technology learning, workshops, or a partnership with Stackenzo.</p><div><a className="button button-light" href="#contact">Discuss a partnership <ArrowUpRight size={16} /></a><a className="button button-outline" href="#contact">Request program information <ArrowUpRight size={16} /></a></div></div><span className="partner-orbit" /></section><Contact /></main><Footer /></></SceneExperienceProvider>;
 }
 
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
