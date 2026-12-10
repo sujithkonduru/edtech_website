@@ -249,7 +249,7 @@ const collegePageContent: Record<string, ProgramPageContent> = {
   },
   'faculty-development-programs': provisionalFieldContent,
 };
-const navItems = [['Home', '/#home'], ['School Programs', '/school-programs'], ['College Programs', '/college-programs'], ['Courses', '/courses'], ['Projects', '/#projects'], ['Impact', '/#impact'], ['About', '/about']] as const;
+const navItems = [['Home', '/#home'], ['School Programs', '/school-programs'], ['College Programs', '/college-programs'], ['Courses', '/courses'], ['Gallery', '/#gallery'], ['About', '/about']] as const;
 const photo = (id: string, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
 
 function Reveal({ children, className = '', delay = 0, scrollDepth = false, cardReveal = false }: { children: React.ReactNode; className?: string; delay?: number; scrollDepth?: boolean; cardReveal?: boolean }) {
@@ -262,7 +262,7 @@ function Reveal({ children, className = '', delay = 0, scrollDepth = false, card
 }
 function Header({ detail = false }: { detail?: boolean }) {
   const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
-  const [schoolMenuOpen, setSchoolMenuOpen] = useState(false); const [collegeMenuOpen, setCollegeMenuOpen] = useState(false);
+  const [schoolMenuOpen, setSchoolMenuOpen] = useState(false); const [collegeMenuOpen, setCollegeMenuOpen] = useState(false); const [courseMenuOpen, setCourseMenuOpen] = useState(false);
   const [activeHash, setActiveHash] = useState(window.location.hash);
   React.useEffect(() => { const fn = () => setScrolled(window.scrollY > 20); window.addEventListener('scroll', fn, { passive: true }); return () => window.removeEventListener('scroll', fn); }, []);
   React.useEffect(() => { const fn = () => setActiveHash(window.location.hash); window.addEventListener('hashchange', fn); return () => window.removeEventListener('hashchange', fn); }, []);
@@ -280,6 +280,17 @@ function Header({ detail = false }: { detail?: boolean }) {
   return <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
     <a className="wordmark" href={homeHref('#home')} aria-label="Stackenzo EdTech home"><span className="brand-mark">S<span>.</span></span><span>stackenzo<small>EDTECH</small></span></a>
     <nav className="desktop-nav" aria-label="Main navigation">{navItems.map(([label, href]) => {
+      if (label === 'Courses') {
+        const selected = isActive(label, href);
+        return <div className={`desktop-nav-dropdown${selected ? ' is-current' : ''}${courseMenuOpen ? ' is-open' : ''}`} key={label}>
+          <a className="desktop-nav-dropdown-link" aria-current={selected ? 'page' : undefined} href={homeHref(href)}>{label}</a>
+          <button className="desktop-nav-dropdown-toggle" type="button" aria-label="Open Courses menu" aria-expanded={courseMenuOpen} onClick={() => setCourseMenuOpen((value) => !value)}><ChevronDown size={13} /></button>
+          <div className="desktop-nav-dropdown-menu">
+            <a href="/courses" aria-current={currentPage === '/courses' ? 'page' : undefined}>All courses</a>
+            {courseCategories.map((category) => <a href={`/courses/${category.slug}`} aria-current={currentPage === `/courses/${category.slug}` ? 'page' : undefined} key={category.slug}>{category.title}</a>)}
+          </div>
+        </div>;
+      }
       if (label === 'School Programs' || label === 'College Programs') {
         const school = label === 'School Programs';
         const programs = school ? schoolPrograms : collegePrograms;
@@ -302,6 +313,19 @@ function Header({ detail = false }: { detail?: boolean }) {
     <a className="button button-small button-light nav-cta" href="#contact">Enquire now <ArrowUpRight size={15} /></a>
     <button className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button>
     <div className={`mobile-nav ${open ? 'mobile-nav-open' : ''}`} aria-hidden={!open}>{navItems.map(([label, href]) => {
+      if (label === 'Courses') {
+        const selected = isActive(label, href);
+        return <div className="mobile-nav-dropdown" key={label}>
+          <div className="mobile-nav-dropdown-row">
+            <a className={`mobile-nav-dropdown-link${selected ? ' is-active' : ''}`} aria-current={selected ? 'page' : undefined} href={homeHref(href)} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={15} /></a>
+            <button type="button" className="mobile-nav-dropdown-toggle" aria-label="Open Courses menu" aria-expanded={courseMenuOpen} onClick={() => setCourseMenuOpen((value) => !value)}><ChevronDown size={15} /></button>
+          </div>
+          {courseMenuOpen && <div className="mobile-nav-submenu">
+            <a href="/courses" aria-current={currentPage === '/courses' ? 'page' : undefined} onClick={() => setOpen(false)}>All courses</a>
+            {courseCategories.map((category) => <a href={`/courses/${category.slug}`} aria-current={currentPage === `/courses/${category.slug}` ? 'page' : undefined} key={category.slug} onClick={() => setOpen(false)}>{category.title}<ArrowUpRight size={14} /></a>)}
+          </div>}
+        </div>;
+      }
       if (label === 'School Programs' || label === 'College Programs') {
         const school = label === 'School Programs';
         const programs = school ? schoolPrograms : collegePrograms;
@@ -514,7 +538,7 @@ function Projects() {
       document.removeEventListener('keydown', onKeyDown);
     };
   }, [activeImage, isOpen]);
-  return <section className="projects-section section-wrap" id="projects">
+  return <section className="projects-section section-wrap" id="gallery">
     <div className="section-heading projects-section-heading">
       <div><Eyebrow>Built through practice</Eyebrow><h2>Projects with<br /><em>a purpose.</em></h2><p>Explore a documented hands-on robotics project and how its sensing, control, and movement work together.</p></div>
       <aside className="project-impact" aria-label="Stackenzo project impact">
@@ -850,7 +874,7 @@ function Contact({ selectedProgram }: { selectedProgram?: string }) {
 }
 function Footer({ detail = false }: { detail?: boolean }) {
   const homeHref = (href: string) => href.startsWith('/#') || href.startsWith('/') ? href : detail ? `/${href}` : href;
-  return <footer className="footer"><div className="footer-top"><a className="wordmark" href={homeHref('/#home')}><span className="brand-mark">S<span>.</span></span><span>stackenzo<small>EDTECH</small></span></a><p>Learn. Build. Innovate.</p><a className="back-top" href={homeHref('/#home')}>Back to top <ArrowUpRight size={14} /></a></div><div className="footer-main"><div className="footer-location"><span>NELLORE, ANDHRA PRADESH</span><p>Practical learning.<br />Ideas that move.</p></div><div className="footer-links"><div><span>EXPLORE</span><a href="/school-programs">School programs</a><a href="/college-programs">College programs</a><a href="/courses">Courses</a><a href="/#projects">Projects</a><a href="#contact">Workshop enquiries</a></div><div><span>STACKENZO</span><a href="/about">About us</a><a href="#contact">Contact</a><OfficialPhoneLinks className="footer-phone-links" /><a href="https://www.stackenzo.com/Privacy" target="_blank" rel="noreferrer">Privacy policy</a><a href="https://www.stackenzo.com/Terms" target="_blank" rel="noreferrer">Terms & conditions</a></div><div><span>FOLLOW</span><a href="https://www.instagram.com/stackenzo" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} /></a><a href="https://www.linkedin.com/company/stackenzo" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a><a href="https://www.facebook.com/stackenzo" target="_blank" rel="noreferrer">Facebook <ArrowUpRight size={13} /></a><a href="https://x.com/Stackenzo" target="_blank" rel="noreferrer">X <ArrowUpRight size={13} /></a></div></div></div><div className="footer-bottom"><span>© 2026 Stackenzo EdTech</span><span>Built for the curious.</span><a href="https://www.stackenzo.com" target="_blank" rel="noreferrer">A Stackenzo initiative <ArrowUpRight size={12} /></a></div></footer>;
+  return <footer className="footer"><div className="footer-top"><a className="wordmark" href={homeHref('/#home')}><span className="brand-mark">S<span>.</span></span><span>stackenzo<small>EDTECH</small></span></a><p>Learn. Build. Innovate.</p><a className="back-top" href={homeHref('/#home')}>Back to top <ArrowUpRight size={14} /></a></div><div className="footer-main"><div className="footer-location"><span>NELLORE, ANDHRA PRADESH</span><p>Practical learning.<br />Ideas that move.</p></div><div className="footer-links"><div><span>EXPLORE</span><a href="/school-programs">School programs</a><a href="/college-programs">College programs</a><a href="/courses">Courses</a><a href="/#gallery">Gallery</a><a href="#contact">Workshop enquiries</a></div><div><span>STACKENZO</span><a href="/about">About us</a><a href="#contact">Contact</a><OfficialPhoneLinks className="footer-phone-links" /><a href="https://www.stackenzo.com/Privacy" target="_blank" rel="noreferrer">Privacy policy</a><a href="https://www.stackenzo.com/Terms" target="_blank" rel="noreferrer">Terms & conditions</a></div><div><span>FOLLOW</span><a href="https://www.instagram.com/stackenzo" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={13} /></a><a href="https://www.linkedin.com/company/stackenzo" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a><a href="https://www.facebook.com/stackenzo" target="_blank" rel="noreferrer">Facebook <ArrowUpRight size={13} /></a><a href="https://x.com/Stackenzo" target="_blank" rel="noreferrer">X <ArrowUpRight size={13} /></a></div></div></div><div className="footer-bottom"><span>© 2026 Stackenzo EdTech</span><span>Built for the curious.</span><a href="https://www.stackenzo.com" target="_blank" rel="noreferrer">A Stackenzo initiative <ArrowUpRight size={12} /></a></div></footer>;
 }
 function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';

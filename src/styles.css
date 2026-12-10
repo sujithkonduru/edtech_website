@@ -1616,12 +1616,12 @@ video{
   max-width:none;
   transform:none;
   object-position:center top;
-  clip-path:polygon(0 0,100% 0,100% 96.5%,96.5% 96.5%,96.5% 100%,0 100%);
+  clip-path:none;
 }
 
 .programs{
-  padding-top:84px;
-  padding-bottom:72px;
+  padding-top:64px;
+  padding-bottom:56px;
 }
 
 .programs-section-heading{
@@ -1642,8 +1642,9 @@ video{
   max-width:390px;
   margin:0;
   color:var(--muted);
-  font-size:clamp(15px,1.15vw,18px);
-  line-height:1.75;
+  font-size:clamp(17px,1.25vw,20px);
+  line-height:1.65;
+  font-weight:650;
 }
 
 .programs-heading-paths{
@@ -1670,7 +1671,8 @@ video{
 
 .programs-heading-paths span{
   color:var(--muted);
-  font-size:11px;
+  font-size:14px;
+  font-weight:700;
   line-height:1.35;
 }
 
@@ -1758,18 +1760,20 @@ video{
 }
 
 @media(min-width:1021px){
-  .site-header{height:74px}
+  .site-header{height:70px}
 }
 
 @media(min-width:761px) and (max-width:1020px){
-  .site-header{height:68px}
-  .mobile-nav{top:68px}
+  .site-header{height:66px}
+  .mobile-nav{top:66px}
 }
 
 @media(max-width:760px){
   :root{scroll-padding-top:68px}
-  .site-header{height:64px}
-  .mobile-nav{top:64px}
+  .site-header{height:58px}
+  .mobile-nav{top:58px}
+  .site-header .wordmark{gap:7px}
+  .site-header .brand-mark{width:27px;height:27px;font-size:17px}
 }
 
 .desktop-nav-dropdown{
@@ -1920,5 +1924,1472 @@ video{
   .mobile-nav-submenu>a[aria-current="page"]{
     color:var(--accent);
     font-weight:700;
+  }
+}
+
+/* Hero introduction: larger, softer, and more prominent for modern EdTech messaging. */
+.hero-home-quiet .hero-intro,
+.hero .hero-intro{
+  max-width:520px;
+  color:#35533F;
+  font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;
+  font-size:20px;
+  font-weight:800;
+  line-height:1.62;
+  letter-spacing:.01em;
+  text-wrap:pretty;
+}
+
+@media(max-width:1050px){
+  .hero-home-quiet .hero-intro,
+  .hero .hero-intro{
+    max-width:470px;
+    font-size:18px;
+  }
+}
+
+@media(max-width:760px){
+  .hero-home-quiet .hero-intro,
+  .hero .hero-intro{
+    max-width:420px;
+    font-size:17px;
+    line-height:1.58;
+  }
+}
+
+@media(max-width:390px){
+  .hero-home-quiet .hero-intro,
+  .hero .hero-intro{
+    max-width:none;
+    font-size:16px;
+  }
+}
+
+/* First-page visual polish */
+.hero-home-quiet .hero-edtech-photo{
+  object-position:center 42%;
+  filter:saturate(.9) contrast(1.03) brightness(.96);
+  transform:none;
+}
+
+.hero-home-quiet .hero-edtech-caption{
+  right:3.5%;
+  top:auto;
+  bottom:7%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:38px;
+  padding:0 14px;
+  border:1px solid rgba(13,84,44,.18);
+  border-radius:999px;
+  background:rgba(247,245,239,.88);
+  color:#18392A;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+  text-shadow:none;
+  backdrop-filter:blur(10px);
+  box-shadow:0 10px 24px rgba(13,84,44,.12);
+  white-space:nowrap;
+}
+
+.hero-home-quiet .hero-edtech-caption span{
+  color:#F25521;
+  padding:0;
+}
+
+.hero-home-quiet .hero-copy{
+  align-self:center;
+  padding-block:22px;
+}
+
+.hero-home-quiet h1{
+  font-size:clamp(64px,6.4vw,96px);
+  line-height:.92;
+  text-shadow:0 12px 35px rgba(247,245,239,.28);
+}
+
+.hero-home-quiet .hero-intro,
+.hero .hero-intro{
+  font-size:18px;
+  line-height:1.55;
+  max-width:480px;
+}
+
+.hero-home-quiet .hero-actions .button{
+  min-height:52px;
+  padding-inline:22px;
+  font-size:13px;
+}
+
+.hero-home-quiet .hero-note{
+  margin-top:34px;
+  font-size:11px;
+}
+
+@media(max-width:1050px){
+  .hero-home-quiet h1{
+    font-size:clamp(68px,8.5vw,92px);
+  }
+
+  .hero-home-quiet .hero-edtech-caption{
+    right:3%;
+    font-size:10px;
+  }
+}
+
+@media(max-width:760px){
+  .hero-home-quiet .hero-edtech-photo{
+    object-position:center 30%;
+  }
+
+  .hero-home-quiet .hero-edtech-caption{
+    top:auto;
+    right:14px;
+    bottom:36px;
+    display:flex;
+    min-height:32px;
+    padding:0 10px;
+    gap:7px;
+    font-size:8px;
+    letter-spacing:.7px;
+  }
+
+  .hero-home-quiet .hero-copy{
+    align-self:end;
+    padding-block:0;
+  }
+
+  .hero-home-quiet h1{
+    font-size:clamp(58px,15vw,78px);
+  }
+
+  .hero-home-quiet .hero-actions .button{
+    min-height:48px;
+    padding-inline:16px;
+    font-size:12px;
+  }
+
+  .hero-home-quiet .hero-note{
+    margin-top:24px;
+    font-size:9px;
+  }
+}
+
+.hero-home-quiet .hero-edtech-video{
+  transform:none;
+  transform-origin:center;
+  clip-path:none;
+}
+
+/* Compact page rhythm and improve directory text sizing */
+.programs,
+.catalogue,
+.contact,
+.impact,
+.vision-mission,
+.team,
+.directory-content,
+.program-flow,
+.program-registration{
+  padding-block:64px;
+}
+
+.programs-heading-aside>p{
+  font-size:20px;
+  line-height:1.62;
+}
+
+.programs-heading-paths strong{
+  font-size:30px;
+}
+
+.programs-heading-paths span,
+.school-card .school-program-links a,
+.college-card .school-program-links a,
+.home-directory-links a,
+.course-category-name,
+.directory-program-description,
+.directory-program-tagline,
+.course-category-note{
+  font-size:15px;
+  line-height:1.55;
+}
+
+.home-directory-links{
+  margin-top:18px;
+}
+
+.home-directory-links a{
+  min-height:46px;
+  padding:10px 15px;
+  font-weight:700;
+}
+
+.section-heading,
+.directory-content>.section-heading{
+  margin-bottom:32px;
+}
+
+.program-detail-section,
+.program-flow-section{
+  padding-block:28px;
+}
+
+@media(max-width:760px){
+  .programs,
+  .catalogue,
+  .contact,
+  .impact,
+  .vision-mission,
+  .team,
+  .directory-content,
+  .program-flow,
+  .program-registration{
+    padding-block:48px;
+  }
+
+  .programs-heading-aside>p{
+    font-size:16px;
+  }
+
+  .programs-heading-paths strong{
+    font-size:24px;
+  }
+
+  .programs-heading-paths span,
+  .school-card .school-program-links a,
+  .college-card .school-program-links a,
+  .home-directory-links a,
+  .course-category-name,
+  .directory-program-description,
+  .directory-program-tagline,
+  .course-category-note{
+    font-size:14px;
+  }
+
+  .section-heading,
+  .directory-content>.section-heading{
+    margin-bottom:24px;
+  }
+
+  .program-detail-section,
+  .program-flow-section{
+    padding-block:22px;
+  }
+}
+
+/* Global typography and spacing consistency */
+:root{
+  --type-xs:12px;
+  --type-sm:14px;
+  --type-base:16px;
+  --type-lg:18px;
+  --type-xl:22px;
+  --type-section:clamp(38px,4.8vw,60px);
+  --section-space:88px;
+  --section-space-mobile:56px;
+  --card-gap:16px;
+}
+
+body{
+  font-size:var(--type-base);
+  line-height:1.65;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+
+p, li, dd, dt, label,
+.directory-program-description,
+.program-detail-card p,
+.program-flow-heading p,
+.program-detail-section-heading p,
+.course-track-card h3,
+.course-category-name,
+.directory-program-tagline,
+.directory-program-meta span,
+.school-story-step p,
+.college-story-step p,
+.course-story-step p,
+.impact-heading p,
+.impact-card>p,
+.vm-card p,
+.team-info p,
+.partner-content>p,
+.contact-intro>p{
+  line-height:1.68;
+  letter-spacing:normal;
+  text-align:left;
+}
+
+.desktop-nav a,
+.mobile-nav>a:not(.button){
+  font-size:13px;
+  line-height:1.35;
+}
+
+.button,
+.button-small,
+.text-link,
+.course-content>a,
+.directory-program-link,
+.home-directory-links a,
+.school-story-link,
+.college-story-link,
+.course-story-link{
+  line-height:1.35;
+  text-align:center;
+}
+
+.eyebrow,
+.micro-label,
+.course-meta,
+.catalogue-note,
+.catalogue-disclaimer,
+.section-number,
+.directory-program-top,
+.directory-program-meta small,
+.footer-location>span,
+.footer-links>div>span{
+  font-size:11px;
+  line-height:1.45;
+  letter-spacing:.7px;
+}
+
+.section-heading h2,
+.showcase h2,
+.contact h2,
+.partner-content h2,
+.impact-heading h2{
+  line-height:1.08;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+
+.section-heading>p,
+.hero-intro,
+.showcase-heading>p,
+.partner-content>p,
+.contact-intro>p,
+.program-detail-description,
+.program-detail-tagline,
+.program-flow-heading p,
+.program-detail-section-heading p,
+.program-detail-card p,
+.directory-program-description,
+.directory-bottom-cta p,
+.impact-heading p,
+.impact-card>p,
+.vm-card p,
+.team-info p{
+  max-width:680px;
+  font-size:var(--type-base);
+  line-height:1.72;
+}
+
+.programs,
+.catalogue,
+.contact,
+.impact,
+.vision-mission,
+.team,
+.directory-content,
+.program-flow,
+.program-registration,
+.partner-content{
+  padding-block:var(--section-space);
+}
+
+.program-content,
+.course-content,
+.directory-program-card,
+.program-detail-card,
+.vm-card,
+.team-info,
+.impact-card,
+.enquiry-form,
+.program-enquiry-form{
+  padding:22px;
+}
+
+.program-grid,
+.course-grid,
+.directory-program-grid,
+.vm-grid,
+.team-grid,
+.impact-grid,
+.program-detail-cards,
+.course-track-grid,
+.audience-list,
+.program-outcome-grid{
+  gap:var(--card-gap);
+}
+
+.section-heading,
+.directory-content>.section-heading{
+  margin-bottom:36px;
+  gap:36px;
+}
+
+.program-content h3,
+.course-content h3,
+.directory-program-card h2,
+.program-detail-card h3,
+.course-track-card h3,
+.step h3,
+.vm-card h3,
+.team-info h3,
+.form-head h3{
+  line-height:1.28;
+  text-wrap:balance;
+}
+
+.program-content h3{font-size:23px}
+.course-content h3{font-size:18px}
+.directory-program-card h2{font-size:23px}
+.program-detail-card h3,.course-track-card h3,.vm-card h3,.team-info h3{font-size:18px}
+
+.program-content p,
+.course-content p,
+.directory-program-description,
+.directory-program-meta span,
+.program-detail-card p,
+.program-flow-heading p,
+.program-detail-section-heading p,
+.course-track-card,
+.course-category-name,
+.audience-list li,
+.comparison-row p,
+.program-outcome-grid li,
+.step p,
+.school-program-card>p,
+.college-feature-copy p{
+  font-size:var(--type-sm);
+  line-height:1.68;
+}
+
+.form-head p,
+.form-submit-row>span,
+.form-grid label,
+.program-form-grid label,
+.form-grid input,
+.form-grid select,
+.form-grid textarea,
+.program-form-grid input,
+.program-form-grid select,
+.program-form-grid textarea,
+.directory-program-link,
+.text-link,
+.course-content>a,
+.footer-links>div>a,
+.back-top,
+.contact-details,
+.home-directory-links a{
+  font-size:var(--type-sm);
+  line-height:1.5;
+}
+
+.comparison-row p,
+.audience-list li,
+.program-outcome-grid li,
+.footer-links>div,
+.directory-program-meta,
+.inline-tags,
+.directory-program-topics,
+.filter-list{
+  align-items:start;
+  text-align:left;
+}
+
+.form-grid input,
+.form-grid select,
+.program-form-grid input,
+.program-form-grid select{
+  min-height:44px;
+  height:auto;
+  padding-block:10px;
+}
+
+.form-grid textarea,
+.program-form-grid textarea{
+  min-height:96px;
+}
+
+.footer-main{
+  padding-block:36px 42px;
+}
+
+.footer-links>div>a{
+  min-height:24px;
+  align-items:center;
+}
+
+.course-category-link{
+  min-height:78px;
+}
+
+.course-category-name{
+  line-height:1.45;
+}
+
+.program-final-cta,
+.directory-bottom-cta,
+.partner-logo-note,
+.provisional-program-note{
+  margin-top:20px;
+  padding:24px;
+}
+
+.program-detail-section,
+.program-flow-section{
+  padding-block:34px;
+}
+
+.program-detail-section-nested{
+  margin-top:22px;
+}
+
+@media(max-width:1050px){
+  :root{
+    --section-space:72px;
+  }
+
+  .section-heading{
+    gap:24px;
+  }
+
+  .programs,
+  .catalogue,
+  .contact,
+  .impact,
+  .vision-mission,
+  .team,
+  .directory-content,
+  .program-flow,
+  .program-registration,
+  .partner-content{
+    padding-block:var(--section-space);
+  }
+}
+
+@media(max-width:760px){
+  :root{
+    --section-space:56px;
+  }
+
+  body{
+    font-size:15px;
+  }
+
+  .desktop-nav a,
+  .mobile-nav>a:not(.button){
+    font-size:14px;
+  }
+
+  .eyebrow,
+  .micro-label,
+  .course-meta,
+  .catalogue-note,
+  .catalogue-disclaimer,
+  .section-number,
+  .directory-program-top,
+  .directory-program-meta small{
+    font-size:10px;
+  }
+
+  .section-heading{
+    gap:14px;
+    margin-bottom:28px;
+  }
+
+  .section-heading>p,
+  .hero-intro,
+  .showcase-heading>p,
+  .partner-content>p,
+  .contact-intro>p,
+  .program-detail-description,
+  .program-detail-tagline,
+  .program-flow-heading p,
+  .program-detail-section-heading p,
+  .program-detail-card p,
+  .directory-program-description,
+  .impact-heading p,
+  .impact-card>p,
+  .vm-card p,
+  .team-info p{
+    font-size:15px;
+  }
+
+  .programs,
+  .catalogue,
+  .contact,
+  .impact,
+  .vision-mission,
+  .team,
+  .directory-content,
+  .program-flow,
+  .program-registration,
+  .partner-content{
+    padding-block:var(--section-space-mobile);
+  }
+
+  .program-content,
+  .course-content,
+  .directory-program-card,
+  .program-detail-card,
+  .vm-card,
+  .team-info,
+  .impact-card,
+  .enquiry-form,
+  .program-enquiry-form{
+    padding:18px;
+  }
+
+  .program-grid,
+  .course-grid,
+  .directory-program-grid,
+  .vm-grid,
+  .team-grid,
+  .impact-grid,
+  .program-detail-cards,
+  .course-track-grid,
+  .audience-list,
+  .program-outcome-grid{
+    gap:12px;
+  }
+
+  .program-content h3,
+  .directory-program-card h2{
+    font-size:21px;
+  }
+
+  .course-content h3,
+  .program-detail-card h3,
+  .course-track-card h3,
+  .vm-card h3,
+  .team-info h3,
+  .step h3{
+    font-size:17px;
+  }
+
+  .program-content p,
+  .course-content p,
+  .directory-program-description,
+  .directory-program-meta span,
+  .program-detail-card p,
+  .program-flow-heading p,
+  .program-detail-section-heading p,
+  .course-track-card,
+  .course-category-name,
+  .audience-list li,
+  .comparison-row p,
+  .program-outcome-grid li,
+  .step p,
+  .school-program-card>p,
+  .college-feature-copy p{
+    font-size:14px;
+  }
+
+  .form-head p,
+  .form-submit-row>span,
+  .form-grid label,
+  .program-form-grid label,
+  .form-grid input,
+  .form-grid select,
+  .form-grid textarea,
+  .program-form-grid input,
+  .program-form-grid select,
+  .program-form-grid textarea,
+  .footer-links>div>a,
+  .back-top,
+  .contact-details,
+  .home-directory-links a{
+    font-size:13px;
+  }
+
+  .course-category-link{
+    min-height:68px;
+  }
+
+  .program-detail-section,
+  .program-flow-section{
+    padding-block:26px;
+  }
+
+  .footer-main{
+    padding-block:28px 32px;
+  }
+}
+
+/* Remaining homepage sections: compact rhythm and consistent readable typography */
+.projects-section{
+  padding-block:56px 64px;
+}
+
+.projects-section-heading{
+  margin-bottom:28px;
+}
+
+.project-card-copy h3,
+.project-dialog-heading h2,
+.impact-heading h2,
+.vm-card h3,
+.team-info h3,
+.partner-content h2,
+.contact h2{
+  line-height:1.12;
+  text-wrap:balance;
+}
+
+.project-card-copy p,
+.project-dialog-heading p,
+.project-dialog-content p,
+.project-dialog-content li,
+.impact-heading p,
+.impact-card>p,
+.impact-label,
+.vm-card p,
+.team-info p,
+.partner-content>p,
+.contact-intro>p,
+.form-head p,
+.form-submit-row>span,
+.footer-location p,
+.footer-links>div>a,
+.footer-bottom{
+  font-size:15px;
+  line-height:1.65;
+}
+
+.impact,
+.vision-mission,
+.team,
+.partner-content,
+.contact{
+  padding-block:64px;
+}
+
+.impact-heading,
+.team .section-heading,
+.vision-mission>.section-heading,
+.partner-content,
+.contact{
+  margin-bottom:0;
+}
+
+.impact-grid,
+.vm-grid,
+.team-grid{
+  margin-top:28px;
+  gap:16px;
+}
+
+.impact-card,
+.vm-card,
+.team-card{
+  padding:20px;
+}
+
+.impact-card>p,
+.vm-card p,
+.team-info p{
+  margin-bottom:0;
+}
+
+.partner-content h2{
+  margin-bottom:12px;
+}
+
+.partner-content>p{
+  margin-bottom:18px;
+}
+
+.partner-content>div{
+  margin-top:18px;
+}
+
+.contact-details,
+.form-grid label,
+.form-head h3,
+.back-top,
+.footer-links>div>span,
+.footer-location>span{
+  font-size:14px;
+}
+
+.footer-top{
+  min-height:68px;
+}
+
+.footer-main{
+  padding-block:30px 34px;
+}
+
+.footer-bottom{
+  min-height:48px;
+  font-size:12px;
+}
+
+@media(max-width:760px){
+  .projects-section{
+    padding-block:44px 48px;
+  }
+
+  .projects-section-heading{
+    margin-bottom:22px;
+  }
+
+  .project-card-copy p,
+  .project-dialog-heading p,
+  .project-dialog-content p,
+  .project-dialog-content li,
+  .impact-heading p,
+  .impact-card>p,
+  .impact-label,
+  .vm-card p,
+  .team-info p,
+  .partner-content>p,
+  .contact-intro>p,
+  .form-head p,
+  .form-submit-row>span,
+  .footer-location p,
+  .footer-links>div>a{
+    font-size:14px;
+  }
+
+  .impact,
+  .vision-mission,
+  .team,
+  .partner-content,
+  .contact{
+    padding-block:48px;
+  }
+
+  .impact-grid,
+  .vm-grid,
+  .team-grid{
+    margin-top:22px;
+    gap:12px;
+  }
+
+  .impact-card,
+  .vm-card,
+  .team-card{
+    padding:16px;
+  }
+
+  .partner-content>div{
+    margin-top:14px;
+  }
+
+  .contact-details,
+  .form-grid label,
+  .form-head h3,
+  .back-top,
+  .footer-links>div>span,
+  .footer-location>span{
+    font-size:13px;
+  }
+
+  .footer-top{
+    min-height:60px;
+  }
+
+  .footer-main{
+    padding-block:24px 28px;
+  }
+
+  .footer-bottom{
+    min-height:46px;
+    font-size:10px;
+  }
+}
+
+/* Project and course typography: match the larger, clearer directory text. */
+.projects-section-heading>div>p,
+.project-card-copy p,
+.project-dialog-heading p,
+.project-dialog-content p,
+.project-dialog-content li,
+.catalogue>.section-heading>p,
+.catalogue-disclaimer,
+.course-category-note{
+  font-size:18px;
+  line-height:1.65;
+  font-weight:500;
+}
+
+.project-impact>div>span{
+  font-size:14px;
+  line-height:1.45;
+  font-weight:700;
+}
+
+.course-category-name,
+.course-category-count,
+.course-content h3,
+.course-content p,
+.course-meta,
+.directory-course-list .course-category-name,
+.directory-course-list .course-category-count{
+  font-size:16px;
+  line-height:1.5;
+}
+
+.course-category-name,
+.course-category-count,
+.project-kicker,
+.project-detail-link,
+.project-card-copy h3,
+.project-dialog-heading h2,
+.project-dialog-content h3{
+  text-wrap:balance;
+}
+
+.project-detail-link,
+.course-category-count,
+.project-kicker{
+  font-weight:700;
+}
+
+.projects-section-heading .eyebrow,
+.catalogue>.section-heading .eyebrow{
+  font-size:13px;
+  letter-spacing:1.2px;
+}
+
+.project-card-copy h3{
+  font-size:clamp(28px,3.2vw,40px);
+}
+
+.project-dialog-content h3,
+.project-dialog-heading h2{
+  line-height:1.2;
+}
+
+@media(max-width:760px){
+  .projects-section-heading>div>p,
+  .project-card-copy p,
+  .project-dialog-heading p,
+  .project-dialog-content p,
+  .project-dialog-content li,
+  .catalogue>.section-heading>p,
+  .catalogue-disclaimer,
+  .course-category-note{
+    font-size:16px;
+  }
+
+  .project-impact>div>span{
+    font-size:12px;
+  }
+
+  .course-category-name,
+  .course-category-count,
+  .course-content h3,
+  .course-content p,
+  .course-meta,
+  .directory-course-list .course-category-name,
+  .directory-course-list .course-category-count{
+    font-size:14px;
+  }
+
+  .project-card-copy h3{
+    font-size:28px;
+  }
+}
+
+/* School and college program directories */
+.directory-program-card h2,
+.school-feature-copy h2,
+.college-feature-copy h2{
+  font-size:clamp(26px,2.7vw,34px);
+  line-height:1.18;
+}
+
+.directory-program-tagline,
+.school-feature-copy .directory-program-tagline,
+.college-feature-copy .directory-program-tagline{
+  font-size:18px;
+  line-height:1.5;
+  font-weight:700;
+}
+
+.directory-program-description,
+.school-feature-copy .directory-program-description,
+.college-feature-copy .directory-program-description,
+.directory-program-meta span,
+.school-feature-copy .directory-program-meta span,
+.college-feature-copy .directory-program-meta span,
+.directory-program-topics li,
+.school-feature-copy .directory-program-topics li,
+.college-feature-copy .directory-program-topics li,
+.directory-program-link,
+.directory-bottom-cta p,
+.directory-bottom-cta h2,
+.school-story-step p,
+.college-story-step p,
+.school-story-step h3,
+.college-story-step h3,
+.school-story-link,
+.college-story-link,
+.mobile-nav-submenu>a{
+  font-size:16px;
+  line-height:1.55;
+}
+
+.directory-program-meta small,
+.directory-program-top,
+.directory-bottom-cta .eyebrow,
+.school-story-step>span,
+.college-story-step>span{
+  font-size:12px;
+  line-height:1.45;
+}
+
+.directory-program-topics li{
+  font-weight:650;
+  padding:8px 10px;
+}
+
+.directory-program-link,
+.directory-bottom-cta .button,
+.school-story-link,
+.college-story-link{
+  font-weight:750;
+}
+
+@media(max-width:760px){
+  .directory-program-card h2,
+  .school-feature-copy h2,
+  .college-feature-copy h2{
+    font-size:23px;
+  }
+
+  .directory-program-tagline,
+  .school-feature-copy .directory-program-tagline,
+  .college-feature-copy .directory-program-tagline,
+  .directory-program-description,
+  .school-feature-copy .directory-program-description,
+  .college-feature-copy .directory-program-description,
+  .directory-program-meta span,
+  .school-feature-copy .directory-program-meta span,
+  .college-feature-copy .directory-program-meta span,
+  .directory-program-topics li,
+  .school-feature-copy .directory-program-topics li,
+  .college-feature-copy .directory-program-topics li,
+  .directory-program-link,
+  .directory-bottom-cta p,
+  .school-story-step p,
+  .college-story-step p,
+  .school-story-link,
+  .college-story-link,
+  .mobile-nav-submenu>a{
+    font-size:14px;
+  }
+
+  .directory-program-meta small,
+  .directory-program-top,
+  .directory-bottom-cta .eyebrow,
+  .school-story-step>span,
+  .college-story-step>span{
+    font-size:11px;
+  }
+}
+
+/* Match College Program card typography and alignment to School Program cards. */
+.school-programs-directory .school-feature-copy,
+.college-programs-directory .college-feature-copy{
+  text-align:left;
+  align-items:flex-start;
+}
+
+.school-programs-directory .school-feature-copy h2,
+.college-programs-directory .college-feature-copy h2{
+  margin:17px 0 10px;
+  font-size:clamp(23px,2.5vw,30px);
+  line-height:1.2;
+  text-align:left;
+  text-wrap:balance;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-tagline,
+.college-programs-directory .college-feature-copy .directory-program-tagline{
+  margin:0 0 16px;
+  font-size:16px;
+  line-height:1.5;
+  text-align:left;
+  font-weight:700;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-description,
+.college-programs-directory .college-feature-copy .directory-program-description{
+  margin:0;
+  max-width:none;
+  font-size:16px;
+  line-height:1.75;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-meta,
+.college-programs-directory .college-feature-copy .directory-program-meta{
+  width:100%;
+  margin-top:18px;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-meta span,
+.college-programs-directory .college-feature-copy .directory-program-meta span{
+  font-size:14px;
+  line-height:1.55;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-meta small,
+.college-programs-directory .college-feature-copy .directory-program-meta small{
+  font-size:11px;
+  line-height:1.45;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-topics,
+.college-programs-directory .college-feature-copy .directory-program-topics{
+  margin:14px 0 16px;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-topics li,
+.college-programs-directory .college-feature-copy .directory-program-topics li{
+  min-height:34px;
+  display:flex;
+  align-items:center;
+  font-size:13px;
+  line-height:1.45;
+  text-align:left;
+  white-space:normal;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-link,
+.college-programs-directory .college-feature-copy .directory-program-link{
+  width:100%;
+  margin-top:0;
+  font-size:15px;
+  line-height:1.5;
+  text-align:left;
+  font-weight:750;
+}
+
+@media(max-width:760px){
+  .school-programs-directory .school-feature-copy h2,
+  .college-programs-directory .college-feature-copy h2{
+    font-size:23px;
+  }
+
+  .school-programs-directory .school-feature-copy .directory-program-tagline,
+  .college-programs-directory .college-feature-copy .directory-program-tagline{
+    font-size:14px;
+  }
+
+  .school-programs-directory .school-feature-copy .directory-program-description,
+  .college-programs-directory .college-feature-copy .directory-program-description,
+  .school-programs-directory .school-feature-copy .directory-program-meta span,
+  .college-programs-directory .college-feature-copy .directory-program-meta span,
+  .school-feature-copy .directory-program-link,
+  .college-feature-copy .directory-program-link{
+    font-size:14px;
+  }
+
+  .school-programs-directory .school-feature-copy .directory-program-meta small,
+  .college-programs-directory .college-feature-copy .directory-program-meta small{
+    font-size:10px;
+  }
+
+  .school-programs-directory .school-feature-copy .directory-program-topics li,
+  .college-programs-directory .college-feature-copy .directory-program-topics li{
+    min-height:32px;
+    font-size:12px;
+  }
+
+  .school-programs-directory .school-feature-copy .directory-program-meta,
+  .college-programs-directory .college-feature-copy .directory-program-meta{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Green surface text readability - sizes only, preserving existing backgrounds and box sizes. */
+:is(
+  .inline-tags li,
+  .directory-program-topics li,
+  .school-feature-copy .directory-program-topics li,
+  .college-feature-copy .directory-program-topics li,
+  .course-status,
+  .filter-list .filter-active,
+  .comparison-head span,
+  .comparison-mobile-label,
+  .partner-logo-note,
+  .partner-logo-note p,
+  .partner-logo-note strong,
+  .provisional-program-note,
+  .provisional-program-note span,
+  .provisional-program-note strong,
+  .course-mode-note,
+  .form-status,
+  .mobile-nav-submenu>a,
+  .audience-list li,
+  .audience-list li>span,
+  .program-outcome-grid li
+){
+  text-align:left;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+
+.inline-tags li,
+.directory-program-topics li,
+.school-feature-copy .directory-program-topics li,
+.college-feature-copy .directory-program-topics li,
+.course-status,
+.filter-list .filter-active,
+.comparison-mobile-label,
+.partner-logo-note strong,
+.provisional-program-note strong,
+.audience-list li>span,
+.mobile-nav-submenu>a{
+  font-size:13px;
+  font-weight:700;
+}
+
+.partner-logo-note p,
+.provisional-program-note span,
+.course-mode-note,
+.form-status,
+.audience-list li,
+.program-outcome-grid li,
+.comparison-head span,
+.comparison-row p,
+.mobile-nav-submenu>a[aria-current="page"]{
+  font-size:15px;
+  line-height:1.65;
+}
+
+.desktop-nav .desktop-nav-dropdown-menu,
+.mobile-nav-submenu{
+  align-items:center;
+}
+
+.desktop-nav .desktop-nav-dropdown-menu a{
+  font-size:14px;
+  line-height:1.45;
+  font-weight:650;
+  text-align:left;
+}
+
+.school-feature-copy .directory-program-topics li,
+.college-feature-copy .directory-program-topics li,
+.directory-program-topics li{
+  min-height:34px;
+  display:flex;
+  align-items:center;
+  white-space:normal;
+}
+
+@media(max-width:760px){
+  .inline-tags li,
+  .directory-program-topics li,
+  .school-feature-copy .directory-program-topics li,
+  .college-feature-copy .directory-program-topics li,
+  .course-status,
+  .filter-list .filter-active,
+  .comparison-mobile-label,
+  .partner-logo-note strong,
+  .provisional-program-note strong,
+  .audience-list li>span,
+  .mobile-nav-submenu>a{
+    font-size:12px;
+  }
+
+  .partner-logo-note p,
+  .provisional-program-note span,
+  .course-mode-note,
+  .form-status,
+  .audience-list li,
+  .program-outcome-grid li,
+  .comparison-head span,
+  .comparison-row p,
+  .mobile-nav-submenu>a[aria-current="page"]{
+    font-size:14px;
+  }
+
+  .desktop-nav .desktop-nav-dropdown-menu a{
+    font-size:13px;
+  }
+
+  .school-feature-copy .directory-program-topics li,
+  .college-feature-copy .directory-program-topics li,
+  .directory-program-topics li{
+    min-height:32px;
+  }
+}
+
+/* Larger titles inside program and technology detail cards */
+.program-detail-card h3,
+.program-detail-cards-three .program-detail-card h3,
+.program-detail-card h4,
+.program-detail-section-nested .program-detail-card h4,
+.course-track-card h3,
+.course-learning-grid .program-detail-card h3{
+  font-size:20px;
+  line-height:1.35;
+  font-weight:750;
+  text-wrap:balance;
+}
+
+.program-detail-card p,
+.course-track-card p,
+.course-learning-grid .program-detail-card p{
+  font-size:16px;
+  line-height:1.65;
+}
+
+.course-track-card,
+.program-detail-card,
+.course-learning-grid .program-detail-card{
+  align-content:start;
+}
+
+@media(max-width:1050px){
+  .program-detail-card h3,
+  .program-detail-cards-three .program-detail-card h3,
+  .program-detail-card h4,
+  .program-detail-section-nested .program-detail-card h4,
+  .course-track-card h3,
+  .course-learning-grid .program-detail-card h3{
+    font-size:18px;
+  }
+
+  .program-detail-card p,
+  .course-track-card p,
+  .course-learning-grid .program-detail-card p{
+    font-size:15px;
+  }
+}
+
+@media(max-width:760px){
+  .program-detail-card h3,
+  .program-detail-cards-three .program-detail-card h3,
+  .program-detail-card h4,
+  .program-detail-section-nested .program-detail-card h4,
+  .course-track-card h3,
+  .course-learning-grid .program-detail-card h3{
+    font-size:17px;
+  }
+
+  .program-detail-card p,
+  .course-track-card p,
+  .course-learning-grid .program-detail-card p{
+    font-size:15px;
+  }
+}
+
+/* Final directory back-link and College/School card font parity */
+.directory-hero .program-back-link,
+.school-directory-hero .program-back-link,
+.college-directory-hero .program-back-link,
+.course-directory-hero .program-back-link{
+  gap:9px;
+  font-size:14px;
+  line-height:1.4;
+  font-weight:700;
+}
+
+.directory-hero .program-back-link svg,
+.school-directory-hero .program-back-link svg,
+.college-directory-hero .program-back-link svg,
+.course-directory-hero .program-back-link svg{
+  width:17px;
+  height:17px;
+}
+
+.school-programs-directory .school-feature-copy h2,
+.college-programs-directory .college-feature-copy h2{
+  font-size:clamp(23px,2.5vw,30px);
+  line-height:1.2;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-tagline,
+.college-programs-directory .college-feature-copy .directory-program-tagline{
+  font-size:16px;
+  line-height:1.5;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-description,
+.college-programs-directory .college-feature-copy .directory-program-description{
+  font-size:16px;
+  line-height:1.75;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-meta span,
+.college-programs-directory .college-feature-copy .directory-program-meta span{
+  font-size:14px;
+  line-height:1.55;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-meta small,
+.college-programs-directory .college-feature-copy .directory-program-meta small{
+  font-size:11px;
+  line-height:1.45;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-topics li,
+.college-programs-directory .college-feature-copy .directory-program-topics li{
+  font-size:13px;
+  line-height:1.45;
+  text-align:left;
+}
+
+.school-programs-directory .school-feature-copy .directory-program-link,
+.college-programs-directory .college-feature-copy .directory-program-link{
+  font-size:15px;
+  line-height:1.5;
+  text-align:left;
+}
+
+@media(max-width:760px){
+  .directory-hero .program-back-link,
+  .school-directory-hero .program-back-link,
+  .college-directory-hero .program-back-link,
+  .course-directory-hero .program-back-link{
+    font-size:13px;
+  }
+
+  .school-programs-directory .school-feature-copy h2,
+  .college-programs-directory .college-feature-copy h2{
+    font-size:23px;
+  }
+
+  .school-programs-directory .school-feature-copy .directory-program-tagline,
+  .college-programs-directory .college-feature-copy .directory-program-tagline,
+  .school-programs-directory .school-feature-copy .directory-program-description,
+  .college-programs-directory .college-feature-copy .directory-program-description,
+  .school-programs-directory .school-feature-copy .directory-program-meta span,
+  .college-programs-directory .college-feature-copy .directory-program-meta span,
+  .school-programs-directory .school-feature-copy .directory-program-link,
+  .college-programs-directory .college-feature-copy .directory-program-link{
+    font-size:14px;
+  }
+
+  .school-programs-directory .school-feature-copy .directory-program-meta small,
+  .college-programs-directory .college-feature-copy .directory-program-meta small{
+    font-size:10px;
+  }
+
+  .school-programs-directory .school-feature-copy .directory-program-topics li,
+  .college-programs-directory .college-feature-copy .directory-program-topics li{
+    font-size:12px;
   }
 }
