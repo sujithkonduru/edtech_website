@@ -109,8 +109,7 @@ export function SiteEffects() {
 
 /* Scrolling ribbon of words that already exist on the site */
 export function Ticker({ items }: { items: string[] }) {
-  const row = [...items, ...items];
- // return <div className="fx-ticker" aria-hidden="true"><div className="fx-ticker-track">{row.map((item, index) => <span key={`${item}-${index}`}>{item}<i /></span>)}</div></div>;
+  return null;
 }
 
 /* Decorative floating icons used behind hero and call-to-action areas */
