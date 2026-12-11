@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img">
+  <title>Animated HC-SR04 servo radar project</title>
+  <desc>An HC-SR04 ultrasonic sensor turns on a servo beside an Arduino and a live radar display.</desc>
+  <defs>
+    <linearGradient id="scene-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#17212c"/>
+      <stop offset="1" stop-color="#080d12"/>
+    </linearGradient>
+    <linearGradient id="board-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2186ba"/>
+      <stop offset="1" stop-color="#10547e"/>
+    </linearGradient>
+    <linearGradient id="arduino-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#0876a5"/>
+      <stop offset="1" stop-color="#07547a"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fbfcfa"/>
+      <stop offset=".45" stop-color="#a7b3b5"/>
+      <stop offset="1" stop-color="#e8ece8"/>
+    </linearGradient>
+    <radialGradient id="screen-glow">
+      <stop stop-color="#18b876" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#18b876" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="transducer-mesh" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#849495"/>
+    </pattern>
+    <pattern id="breadboard-holes" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#a5aaa3"/>
+      <circle cx="9" cy="3" r="1.5" fill="#a5aaa3"/>
+      <circle cx="3" cy="9" r="1.5" fill="#a5aaa3"/>
+      <circle cx="9" cy="9" r="1.5" fill="#a5aaa3"/>
+    </pattern>
+    <style>
+      .scan-rig { transform-box: view-box; transform-origin: 280px 368px; animation: servo-scan 3.2s ease-in-out infinite alternate; }
+      .sonar-wave { fill: none; stroke: #36d8b2; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 8 11; animation: sonar-pulse 1.8s linear infinite; }
+      .sonar-wave.wave-two { animation-delay: .6s; opacity: .6; }
+      .radar-sweep { transform-box: view-box; transform-origin: 591px 340px; animation: radar-turn 4s linear infinite; }
+      .radar-blip { animation: blip 1.8s ease-in-out infinite; }
+      .board-led { animation: led-pulse 1.5s ease-in-out infinite; }
+      @keyframes servo-scan { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+      @keyframes sonar-pulse { to { stroke-dashoffset: -76; } }
+      @keyframes radar-turn { to { transform: rotate(360deg); } }
+      @keyframes blip { 50% { opacity: .25; } }
+      @keyframes led-pulse { 50% { opacity: .35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .scan-rig, .sonar-wave, .radar-sweep, .radar-blip, .board-led { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="800" height="800" rx="32" fill="url(#scene-bg)"/>
+  <circle cx="600" cy="300" r="270" fill="url(#screen-glow)"/>
+  <path d="M40 710H760" stroke="#d8e2df" stroke-opacity=".14" stroke-width="2"/>
+  <path d="M40 710H760" stroke="#36d8b2" stroke-opacity=".16" stroke-width="1" stroke-dasharray="4 12"/>
+  <text x="54" y="58" fill="#81a99a" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2.4">ULTRASONIC RADAR PROJECT</text>
+
+  <g class="monitor">
+    <rect x="408" y="82" width="352" height="433" rx="20" fill="#05080d" stroke="#25333b" stroke-width="8"/>
+    <rect x="425" y="101" width="318" height="385" rx="8" fill="#07110f" stroke="#13241f" stroke-width="2"/>
+    <circle cx="584" cy="294" r="185" fill="url(#screen-glow)"/>
+    <text x="448" y="142" fill="#48dc87" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="1.8">RADAR</text>
+    <text x="448" y="184" fill="#87b79f" font-family="Arial,sans-serif" font-size="13">Distance</text>
+    <text x="448" y="215" fill="#54e891" font-family="Arial,sans-serif" font-size="25" font-weight="700">87 cm</text>
+    <text x="667" y="142" fill="#87b79f" font-family="Arial,sans-serif" font-size="13">Angle</text>
+    <text x="667" y="171" fill="#54e891" font-family="Arial,sans-serif" font-size="20" font-weight="700">23°</text>
+    <g fill="none" stroke="#1b7952" stroke-opacity=".72" stroke-width="2">
+      <circle cx="584" cy="337" r="42"/>
+      <circle cx="584" cy="337" r="82"/>
+      <circle cx="584" cy="337" r="122"/>
+      <path d="M462 337h244M584 215v244M498 251l172 172M498 423l172-172"/>
+    </g>
+    <path d="M462 337a122 122 0 0 1 244 0" fill="#22ce7a" fill-opacity=".06"/>
+    <g class="radar-sweep">
+      <path d="M584 337L584 217" stroke="#43ef9a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M584 337L584 217" stroke="#43ef9a" stroke-opacity=".14" stroke-width="20" stroke-linecap="round"/>
+    </g>
+    <circle class="radar-blip" cx="650" cy="273" r="8" fill="#5cf79b"/>
+    <circle class="radar-blip" cx="650" cy="273" r="17" fill="none" stroke="#5cf79b" stroke-opacity=".6" stroke-width="2"/>
+    <text x="466" y="471" fill="#4a9b70" font-family="Arial,sans-serif" font-size="11" letter-spacing="1">LIVE SENSOR SCAN</text>
+    <path d="M530 515h110l24 33H507Z" fill="#1e2931"/>
+    <path d="M485 548h200l24 12H461Z" fill="#303c43"/>
+  </g>
+
+  <g class="wires" fill="none" stroke-linecap="round" stroke-width="6">
+    <path d="M267 441C258 487 281 500 289 533" stroke="#f25521"/>
+    <path d="M281 442C277 487 301 504 308 534" stroke="#f4c04e"/>
+    <path d="M294 441C296 485 322 502 329 534" stroke="#36d8b2"/>
+    <path d="M307 441C317 482 344 496 350 534" stroke="#e6e9e2"/>
+  </g>
+
+  <g class="arduino">
+    <rect x="62" y="531" width="276" height="167" rx="14" fill="url(#arduino-blue)" stroke="#163d50" stroke-width="5"/>
+    <rect x="72" y="570" width="55" height="44" rx="5" fill="#b5bdba" stroke="#4d656c" stroke-width="4"/>
+    <rect x="79" y="578" width="41" height="28" rx="3" fill="#35464a"/>
+    <rect x="76" y="633" width="37" height="33" rx="16" fill="#151d22" stroke="#9ba8a6" stroke-width="4"/>
+    <circle cx="153" cy="550" r="8" fill="#d0d5ca" stroke="#425c63" stroke-width="3"/>
+    <rect x="171" y="573" width="99" height="55" rx="5" fill="#13252c" stroke="#6c8c91" stroke-width="3"/>
+    <path d="M183 587h75m-75 12h75m-75 12h75" stroke="#31444a" stroke-width="3"/>
+    <rect x="176" y="649" width="107" height="20" rx="3" fill="#0c343f"/>
+    <path d="M184 654v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10m9-10v10" stroke="#d7a84f" stroke-width="2"/>
+    <circle class="board-led" cx="302" cy="560" r="6" fill="#54ee89"/>
+    <text x="185" y="557" fill="#d3e6e8" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">ARDUINO UNO</text>
+    <text x="181" y="690" fill="#a9c5c6" font-family="Arial,sans-serif" font-size="9" letter-spacing="1">DIGITAL I/O</text>
+  </g>
+
+  <g class="breadboard">
+    <rect x="380" y="594" width="342" height="92" rx="11" fill="#e2e4dc" stroke="#9da69f" stroke-width="4"/>
+    <rect x="398" y="615" width="306" height="52" fill="url(#breadboard-holes)"/>
+    <path d="M400 608h300m-300 62h300" stroke="#dc5751" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M400 612h300m-300 62h300" stroke="#317fba" stroke-opacity=".65" stroke-width="2"/>
+  </g>
+
+  <g class="servo">
+    <rect x="226" y="377" width="111" height="79" rx="12" fill="#164b83" stroke="#0b2d53" stroke-width="5"/>
+    <rect x="239" y="390" width="86" height="49" rx="6" fill="#17375f"/>
+    <text x="282" y="421" text-anchor="middle" fill="#91b9d1" font-family="Arial,sans-serif" font-size="10" font-weight="700">SERVO</text>
+    <path d="M201 366h160v14H201Z" fill="#f1f0e9" stroke="#a9aeaa" stroke-width="3"/>
+    <circle cx="280" cy="369" r="12" fill="#d6b34f" stroke="#765d24" stroke-width="3"/>
+    <circle cx="280" cy="369" r="4" fill="#26353b"/>
+  </g>
+
+  <g class="scan-rig">
+    <path d="M264 286v66h32v-66" fill="#f1f0e9" stroke="#a9aeaa" stroke-width="4"/>
+    <path d="M230 292h100v18H230Z" fill="#f1f0e9" stroke="#a9aeaa" stroke-width="3"/>
+    <rect x="161" y="154" width="238" height="139" rx="9" fill="url(#board-blue)" stroke="#073e62" stroke-width="5"/>
+    <circle cx="174" cy="167" r="5" fill="#cadbe0"/>
+    <circle cx="386" cy="167" r="5" fill="#cadbe0"/>
+    <circle cx="174" cy="280" r="5" fill="#cadbe0"/>
+    <circle cx="386" cy="280" r="5" fill="#cadbe0"/>
+    <rect x="258" y="285" width="8" height="24" rx="2" fill="#d7a84f"/>
+    <rect x="275" y="285" width="8" height="24" rx="2" fill="#d7a84f"/>
+    <rect x="292" y="285" width="8" height="24" rx="2" fill="#d7a84f"/>
+    <rect x="309" y="285" width="8" height="24" rx="2" fill="#d7a84f"/>
+    <text x="280" y="276" text-anchor="middle" fill="#e4f3fa" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">HC-SR04</text>
+    <g>
+      <circle cx="222" cy="218" r="45" fill="url(#metal)" stroke="#819092" stroke-width="4"/>
+      <circle cx="222" cy="218" r="34" fill="#303b3e" stroke="#e9eeeb" stroke-width="3"/>
+      <circle cx="222" cy="218" r="27" fill="#131b1c"/>
+      <circle cx="222" cy="218" r="24" fill="url(#transducer-mesh)"/>
+      <path d="M196 201q10-14 25-16" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="338" cy="218" r="45" fill="url(#metal)" stroke="#819092" stroke-width="4"/>
+      <circle cx="338" cy="218" r="34" fill="#303b3e" stroke="#e9eeeb" stroke-width="3"/>
+      <circle cx="338" cy="218" r="27" fill="#131b1c"/>
+      <circle cx="338" cy="218" r="24" fill="url(#transducer-mesh)"/>
+      <path d="M312 201q10-14 25-16" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path class="sonar-wave" d="M402 178q50 40 0 80"/>
+    <path class="sonar-wave wave-two" d="M415 157q80 61 0 122"/>
+  </g>
+
+  <rect x="54" y="744" width="239" height="30" rx="15" fill="#173a32"/>
+  <circle cx="72" cy="759" r="4" fill="#36d8b2"/>
+  <text x="84" y="764" fill="#8bb9a7" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1">SERVO SCAN · LIVE RADAR</text>
+</svg>

@@ -1,0 +1,257 @@
+/* ==========================================================================
+   Stackenzo polish layer
+   - removes the large empty gaps between sections so pages flow continuously
+   - adds animations, floating visuals and pictures
+   Loaded after styles.css, so it wins on equal specificity.
+   ========================================================================== */
+
+:root {
+  --fx-orange: #F25521;
+  --fx-green: #0D542C;
+  --fx-ink: #18392A;
+  --fx-cream: #F7F5EF;
+  --fx-ease: cubic-bezier(.2, .7, .25, 1);
+}
+
+/* ---------- 1. No big gaps: tighter, continuous vertical rhythm ---------- */
+.programs { padding-block: 72px 64px !important; }
+.catalogue { padding-block: 20px 56px !important; }
+.contact { padding-block: 84px !important; }
+.partner-content { padding-block: 70px 74px !important; }
+.impact { padding: 64px 0 60px !important; }
+.vision-mission { padding-block: 70px 28px !important; }
+.team { padding-block: 44px 68px !important; }
+.projects-section { padding-block: 24px 56px !important; margin-top: 32px !important; }
+.about-intro { min-height: 0 !important; padding-block: 128px 56px !important; }
+.about-page .vision-mission { padding-block: 34px 40px !important; }
+.about-page .team { padding-block: 24px 56px !important; }
+.about-next-step { margin-bottom: 44px !important; }
+
+.program-detail-hero-inner { min-height: 0 !important; padding-block: 32px 56px !important; }
+.directory-hero .program-detail-hero-inner,
+.school-directory-hero .program-detail-hero-inner,
+.college-directory-hero .program-detail-hero-inner,
+.course-directory-hero .program-detail-hero-inner { min-height: 0 !important; padding-bottom: 40px !important; }
+.school-hero-story, .college-hero-story, .course-hero-story { padding: 28px 0 34px !important; }
+.directory-content { padding-block: 52px 56px !important; }
+.directory-bottom-cta { margin: 28px auto 48px !important; }
+.directory-course-list .catalogue { padding-bottom: 36px !important; }
+.school-feature-reveal, .school-feature-card { margin-top: 30px !important; }
+
+.program-flow { padding-block: 34px 44px !important; }
+.program-flow-section { margin-top: 0 !important; padding-block: 38px 40px !important; }
+.program-detail-section-nested { margin-top: 26px !important; }
+.program-detail-section { margin-bottom: 40px !important; }
+.program-final-cta { margin-top: 28px !important; }
+
+/* the empty label column on the left of every program section is gone */
+.program-flow-heading,
+.program-detail-section-nested .program-detail-section-heading { grid-template-columns: 1fr !important; gap: 10px !important; margin-bottom: 24px !important; }
+.program-flow-step { padding-top: 0 !important; }
+.program-detail-section-nested .program-detail-cards,
+.program-outcome-grid, .audience-list { padding-left: 0 !important; }
+.comparison-table, .program-gallery-grid, .partner-logo-note, .gallery-disclaimer,
+.program-carousel-controls, .course-mode-note, .course-track-grid, .course-learning-grid,
+.program-outcomes ul { margin-left: 0 !important; }
+@media (max-width: 760px) {
+  .programs { padding-block: 46px 40px !important; }
+  .contact { padding-block: 52px !important; }
+  .impact { padding: 44px 0 40px !important; }
+  .vision-mission { padding-block: 44px 20px !important; }
+  .team { padding-block: 28px 44px !important; }
+  .about-intro { padding-block: 96px 34px !important; }
+  .program-flow-section { padding-block: 28px 30px !important; }
+  .program-detail-hero-inner { padding-block: 22px 36px !important; }
+  .directory-content { padding-block: 34px 36px !important; }
+}
+
+/* ---------- 2. Scroll progress bar ---------- */
+.fx-progress { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 9999; pointer-events: none; }
+.fx-progress span { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(var(--fx-progress, 0));
+  background: linear-gradient(90deg, var(--fx-orange), #ffb089, var(--fx-green)); box-shadow: 0 0 14px #f2552155; }
+
+/* ---------- 3. Word ribbon ---------- */
+.fx-ticker { position: relative; overflow: hidden; background: var(--fx-green); color: #fff; border-block: 1px solid #ffffff22; padding: 16px 0; }
+.fx-ticker::before, .fx-ticker::after { content: ""; position: absolute; top: 0; bottom: 0; width: 90px; z-index: 2; pointer-events: none; }
+.fx-ticker::before { left: 0; background: linear-gradient(90deg, var(--fx-green), transparent); }
+.fx-ticker::after { right: 0; background: linear-gradient(270deg, var(--fx-green), transparent); }
+.//fx-ticker-track { display: flex; width: max-content; animation: fx-marquee 46s linear infinite; }
+.//fx-ticker:hover .fx-ticker-track { animation-play-state: paused; }
+.fx-ticker span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font: 600 17px 'Manrope', sans-serif; letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap; }
+.fx-ticker i { width: 9px; height: 9px; border-radius: 50%; background: var(--fx-orange); box-shadow: 0 0 0 4px #f2552133; animation: fx-pulse 2.4s ease-in-out infinite; }
+@keyframes fx-marquee { to { transform: translateX(-50%); } }
+
+/* ---------- 4. Floating tech icons ---------- */
+.program-detail-hero, .partner-cta { position: relative; }
+.fx-floaters { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.fx-floaters > span { position: absolute; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 18px;
+  background: #ffffffcc; border: 1px solid #f2552133; color: var(--fx-orange); box-shadow: 0 14px 34px #18392a1f; backdrop-filter: blur(6px);
+  animation: fx-float 7s ease-in-out infinite; }
+.fx-floaters > span svg { width: 28px; height: 28px; stroke-width: 1.7; }
+.fx-floaters .f1 { left: 54%; bottom: 7%; }
+.fx-floaters .f2 { left: 46%; top: 12%; animation-delay: -2s; color: var(--fx-green); border-color: #0d542c33; }
+.fx-floaters .f3 { right: 5%; top: 18%; animation-delay: -4s; }
+.fx-floaters .f4 { left: 38%; bottom: 10%; animation-delay: -1s; color: var(--fx-green); border-color: #0d542c33; }
+.fx-floaters .f5 { right: 3%; bottom: 14%; animation-delay: -3s; }
+.fx-floaters .f6 { right: 30%; top: 6%; animation-delay: -5s; color: var(--fx-green); border-color: #0d542c33; }
+.fx-floaters > i { position: absolute; border-radius: 50%; background: var(--fx-orange); opacity: .35; animation: fx-float 9s ease-in-out infinite; }
+.fx-floaters .d1 { width: 14px; height: 14px; left: 50%; top: 40%; }
+.fx-floaters .d2 { width: 10px; height: 10px; left: 58%; top: 82%; animation-delay: -3s; background: var(--fx-green); }
+.fx-floaters .d3 { width: 18px; height: 18px; right: 22%; top: 12%; animation-delay: -5s; }
+.fx-floaters .d4 { width: 12px; height: 12px; left: 46%; bottom: 22%; animation-delay: -2s; background: var(--fx-green); }
+.program-detail-hero-inner, .partner-content { position: relative; z-index: 1; }
+.partner-cta .fx-floaters > span { background: #ffffff18; border-color: #ffffff33; color: #fff; box-shadow: none; }
+@keyframes fx-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-16px) rotate(5deg); } }
+@keyframes fx-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+/* ---------- 5. Pictures ---------- */
+.program-detail-art { width: min(100%, 470px) !important; }
+.fx-art-photo { position: absolute; inset: 0 0 12% 16%; margin: 0; border-radius: 30px; overflow: hidden; z-index: 0;
+  box-shadow: 0 34px 70px #18392a38, 0 0 0 6px #ffffffcc; animation: fx-float 9s ease-in-out infinite; }
+.fx-art-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); animation: fx-kenburns 16s ease-in-out infinite alternate; }
+.program-detail-art .program-art-icon { translate: -92px 96px; z-index: 2; }
+.program-detail-art .detail-art-data { z-index: 3; }
+.program-detail-art .program-art-orbit, .program-detail-art .detail-art-orbit { z-index: 1; }
+
+.fx-photo-shine, .fx-art-photo .fx-photo-shine { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, #ffffff55 50%, transparent 62%); transform: translateX(-120%); animation: fx-shine 6s ease-in-out infinite; }
+@keyframes fx-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+@keyframes fx-kenburns { from { transform: scale(1.06) translate(0, 0); } to { transform: scale(1.16) translate(-2%, -2%); } }
+
+@media (max-width: 900px) {
+  .program-detail-art .program-art-icon { translate: -58px 70px; }
+}
+@media (max-width: 520px) {
+  .fx-floaters > span { width: 44px; height: 44px; border-radius: 14px; }
+  .fx-floaters > span svg { width: 22px; height: 22px; }
+}
+
+/* ---------- 6. Reveal on scroll ---------- */
+.fx-pre { opacity: 0; transform: translateY(46px) scale(.97); }
+.fx-pre.fx-in { opacity: 1; transform: none; transition: opacity .85s var(--fx-ease), transform .85s var(--fx-ease); transition-delay: calc(var(--fx-i, 0) * 90ms); }
+
+/* ---------- 7. Card hover, glow and lift ---------- */
+.school-program-card, .vm-card, .team-card, .impact-card, .project-card, .directory-program-card,
+.program-detail-card, .course-track-card, .course-category-link, .enquiry-form { position: relative; }
+.school-program-card::after, .vm-card::after, .team-card::after, .impact-card::after, .project-card::after,
+.directory-program-card::after, .program-detail-card::after, .course-track-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), #f2552122, transparent 60%); }
+.school-program-card:hover::after, .vm-card:hover::after, .team-card:hover::after, .impact-card:hover::after, .project-card:hover::after,
+.directory-program-card:hover::after, .program-detail-card:hover::after, .course-track-card:hover::after { opacity: 1; }
+.school-program-card, .vm-card, .team-card, .impact-card, .project-card, .directory-program-card, .program-detail-card, .course-track-card {
+  transition: transform .45s var(--fx-ease), box-shadow .45s var(--fx-ease), border-color .3s; }
+.school-program-card:hover, .vm-card:hover, .team-card:hover, .impact-card:hover, .project-card:hover,
+.directory-program-card:hover, .program-detail-card:hover, .course-track-card:hover {
+  transform: translateY(-8px); box-shadow: 0 30px 60px #18392a2b; border-color: #f2552155; }
+.course-category-link:hover { background: #f2552112; }
+.impact-icon, .vm-icon, .course-category-icon, .program-art-icon svg { transition: transform .5s var(--fx-ease); }
+.impact-card:hover .impact-icon, .vm-card:hover .vm-icon { transform: rotate(-8deg) scale(1.15); }
+.course-category-link:hover .course-category-icon { transform: scale(1.18) rotate(6deg); }
+.project-image, .school-feature-image img, .about-intro-image img, .hero-edtech-photo { transition: transform 1.2s var(--fx-ease); }
+.project-card:hover .project-image, .directory-program-card:hover .school-feature-image img { transform: scale(1.07); }
+.about-intro-image { overflow: hidden; border-radius: 28px; box-shadow: 0 30px 70px #18392a33; animation: fx-float 9s ease-in-out infinite; }
+.about-intro-image img { animation: fx-kenburns 18s ease-in-out infinite alternate; }
+
+/* ---------- 8. Buttons, headings, small touches ---------- */
+.button { position: relative; overflow: hidden; transition: transform .3s var(--fx-ease), box-shadow .3s var(--fx-ease); }
+.button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, #ffffff55 50%, transparent 65%); transform: translateX(-130%); }
+.button:hover { transform: translateY(-3px); box-shadow: 0 16px 30px #f2552144; }
+.button:hover::after { transform: translateX(130%); transition: transform .8s var(--fx-ease); }
+.button svg { transition: transform .3s var(--fx-ease); }
+.button:hover svg { transform: translate(3px, -3px); }
+.button-accent { animation: fx-glow 3.2s ease-in-out infinite; }
+@keyframes fx-glow { 0%, 100% { box-shadow: 0 0 0 0 #f2552144; } 50% { box-shadow: 0 0 0 9px #f2552100; } }
+
+.eyebrow-dot { animation: fx-pulse 2s ease-in-out infinite; }
+.hero h1 em, .about-intro h1 em, .section-heading h2 em, .contact-intro h2 em, .partner-content h2 em, .program-final-cta h2 em {
+  background: linear-gradient(100deg, var(--fx-orange), #ff9a62, var(--fx-green), var(--fx-orange)); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: fx-gradient 7s linear infinite; }
+@keyframes fx-gradient { to { background-position: 300% 0; } }
+.program-detail-copy h1 { animation: fx-rise .9s var(--fx-ease) both; }
+@keyframes fx-rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.scroll-hint svg { animation: fx-bounce 1.8s ease-in-out infinite; }
+@keyframes fx-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+.hero-edtech-photo { animation: fx-kenburns 22s ease-in-out infinite alternate; }
+.partner-orbit { animation: fx-spin 40s linear infinite; }
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+.partner-illustration { position: absolute; z-index: 0; top: 50%; right: 3%; width: min(44vw, 560px); height: auto; overflow: visible; transform: translateY(-50%); pointer-events: none; }
+.partner-art-glow { transform-origin: center; animation: partner-glow-pulse 4.5s ease-in-out infinite; }
+.partner-art-orbit { fill: none; stroke: #0D542C; stroke-opacity: .22; stroke-width: 1.5; stroke-dasharray: 4 9; transform-origin: 240px 177px; animation: partner-art-spin 30s linear infinite; }
+.partner-art-orbit-inner { stroke: #F25521; stroke-opacity: .22; stroke-dasharray: 2 8; animation-direction: reverse; animation-duration: 22s; }
+.partner-art-node { fill: #F25521; transform-box: fill-box; transform-origin: center; animation: partner-node-pulse 3s ease-in-out infinite; }
+.partner-art-node-two { fill: #0D542C; animation-delay: 1.2s; }
+.partner-art-bulb { transform-box: fill-box; transform-origin: center; animation: partner-art-float 4s ease-in-out infinite; }
+.partner-art-book { transform-box: fill-box; transform-origin: center; animation: partner-book-float 4s ease-in-out infinite; }
+.partner-art-spark { fill: none; stroke: #F25521; stroke-width: 3; stroke-linecap: round; animation: partner-sparkle 2s ease-in-out infinite; }
+.partner-art-spark-small { stroke: #0D542C; animation-delay: .8s; }
+@keyframes partner-art-spin { to { transform: rotate(360deg); } }
+@keyframes partner-glow-pulse { 50% { opacity: .58; transform: scale(1.08); } }
+@keyframes partner-art-float { 50% { transform: translateY(-8px) rotate(2deg); } }
+@keyframes partner-book-float { 50% { transform: translateY(3px); } }
+@keyframes partner-node-pulse { 50% { opacity: .45; transform: scale(.7); } }
+@keyframes partner-sparkle { 50% { opacity: .25; transform: scale(.72); } }
+.impact-value { background: linear-gradient(120deg, var(--fx-orange), #ff9a62); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  //.fx-ticker-track, .fx-floaters > span, .fx-floaters > i, .fx-art-photo, .fx-art-photo img, .fx-photo-shine,
+  .button-accent, .hero h1 em, .about-intro h1 em, .about-intro-image, .about-intro-image img, .hero-edtech-photo, .partner-orbit { animation: none !important; }
+  .partner-art-glow, .partner-art-orbit, .partner-art-node, .partner-art-bulb, .partner-art-book, .partner-art-spark { animation: none !important; }
+  .fx-pre { opacity: 1; transform: none; }
+}
+
+/* ---------- 9. Readability: larger body text and fixed pale text left over from the old dark theme ---------- */
+.program-detail-section-nested { margin-bottom: 0 !important; }
+.program-detail-section-nested .program-detail-section-heading h3 { font-size: 26px !important; letter-spacing: -.4px !important; }
+.program-detail-section-nested .program-detail-section-heading p { font-size: 18px !important; line-height: 1.7 !important; }
+.program-detail-card { min-height: 0 !important; }
+.program-detail-cards-three .program-detail-card, .course-learning-grid .program-detail-card { min-height: 0 !important; }
+.program-detail-card h3, .program-detail-section-nested .program-detail-card h4 { font-size: 21px !important; margin: 0 0 10px !important; }
+.program-detail-card p { font-size: 18px !important; line-height: 1.65 !important; }
+.program-outcome-grid li, .audience-list li, .comparison-row p, .course-track-card h3, .course-mode-note { font-size: 18px !important; line-height: 1.6 !important; }
+.comparison-head span { font-size: 15px !important; }
+.program-detail-description, .program-detail-tagline { font-size: clamp(18px, 1.6vw, 22px) !important; line-height: 1.6 !important; }
+.registration-format { color: var(--fx-ink) !important; font-size: 18px !important; }
+.registration-format span { color: var(--fx-green) !important; font-weight: 700; }
+.partner-logo-note > a { color: var(--fx-orange) !important; font-weight: 700; font-size: 17px !important; opacity: 1 !important; }
+.partner-note-mark { color: var(--fx-green) !important; border-color: #0d542c44 !important; }
+.partner-note-mark span { color: var(--fx-orange) !important; }
+.course-category-name { font-size: 19px !important; }
+.course-category-count { font-size: 12px !important; }
+.course-category-link { min-height: 84px !important; }
+.vm-card p, .team-info p, .impact-card > p, .hero-intro, .section-heading > p, .contact-intro > p { font-size: 19px !important; line-height: 1.65 !important; }
+.eyebrow { font-size: 14px !important; }
+.footer-links a, .footer-location p { font-size: 17px !important; }
+.nav a, .header a { letter-spacing: 0; }
+
+/* vision / mission cards: no empty space, stronger type, visible icons */
+.vm-card { min-height: 0 !important; padding: 34px 36px 38px !important; }
+.vm-card h3 { font-size: clamp(26px, 2.6vw, 34px) !important; line-height: 1.15 !important; margin: 14px 0 14px !important; }
+.vm-kicker { font-size: 14px !important; letter-spacing: 1.4px !important; }
+.vm-icon { width: 54px !important; height: 54px !important; border-radius: 16px !important; color: var(--fx-orange) !important; background: #f255211a !important; border-color: #f2552144 !important; }
+.vm-icon svg { width: 26px; height: 26px; }
+.vm-vision .vm-icon, .vm-mission .vm-icon { animation: fx-float 6s ease-in-out infinite; }
+.team-info h3 { font-size: 26px !important; }
+.team-portrait { animation: fx-float 8s ease-in-out infinite; }
+.project-card-image .project-image { object-fit: cover !important; }
+.school-program-card h3 { font-size: 24px !important; }
+.school-program-link, .directory-program-link { font-size: 17px !important; }
+
+/* program directory cards were stretching edge to edge: keep them inside the page width */
+.directory-content .school-programs-parallax-content,
+.directory-content .college-programs-parallax-content { width: min(1280px, calc(100% - 112px)) !important; margin-inline: auto !important; }
+.directory-program-card { border-radius: 26px !important; overflow: hidden; }
+.school-feature-card, .college-feature-card { border-radius: 26px !important; box-shadow: 0 22px 50px #18392a1f; }
+.school-feature-reveal, .college-feature-reveal { margin-top: 28px !important; }
+@media (max-width: 760px) {
+  .partner-illustration { top: 12%; right: -16%; width: 82vw; transform: none; opacity: .17; }
+  .directory-content .school-programs-parallax-content,
+  .directory-content .college-programs-parallax-content { width: calc(100% - 32px) !important; }
+}
+
+/* mobile cleanup */
+.program-detail-cards, .program-detail-cards-three, .program-detail-section-nested .program-detail-cards { margin-left: 0 !important; padding-left: 0 !important; }
+@media (max-width: 760px) {
+  .fx-floaters > span, .fx-floaters > i { display: none; }
+  .program-detail-art { width: min(100%, 360px) !important; }
+}
