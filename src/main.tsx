@@ -1,7 +1,7 @@
 import React, { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUpRight, Atom, Bot, BriefcaseBusiness, Check, ChevronDown, Code2, Cpu, Eye, Globe2, Lightbulb, Menu, MoveUpRight, PackageCheck, Pause, Play, Radio, School, Target, Users, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Atom, Bot, BriefcaseBusiness, Check, ChevronDown, Code2, Cpu, Eye, Globe2, Lightbulb, Menu, MoveUpRight, PackageCheck, Pause, Phone, Play, Radio, School, Target, Users, X } from 'lucide-react';
 import './styles.css';
 import { contactConfig } from './config/contact';
 import { FloatingTech, HeroPhoto, SiteEffects, Ticker } from './effects';
@@ -250,7 +250,7 @@ const collegePageContent: Record<string, ProgramPageContent> = {
   },
   'faculty-development-programs': provisionalFieldContent,
 };
-const navItems = [['Home', '/#home'], ['School Programs', '/school-programs'], ['College Programs', '/college-programs'], ['Courses', '/courses'], ['Gallery', '/#gallery'], ['About', '/about']] as const;
+const navItems = [['Home', '/#home'], ['Programs', '/#programs'], ['Courses', '/courses'], ['Gallery', '/#gallery'], ['About', '/about']] as const;
 const photo = (id: string, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
 
 function Reveal({ children, className = '', delay = 0, scrollDepth = false, cardReveal = false }: { children: React.ReactNode; className?: string; delay?: number; scrollDepth?: boolean; cardReveal?: boolean }) {
@@ -263,7 +263,7 @@ function Reveal({ children, className = '', delay = 0, scrollDepth = false, card
 }
 function Header({ detail = false }: { detail?: boolean }) {
   const [open, setOpen] = useState(false); const [scrolled, setScrolled] = useState(false);
-  const [schoolMenuOpen, setSchoolMenuOpen] = useState(false); const [collegeMenuOpen, setCollegeMenuOpen] = useState(false); const [courseMenuOpen, setCourseMenuOpen] = useState(false);
+  const [programsMenuOpen, setProgramsMenuOpen] = useState(false); const [courseMenuOpen, setCourseMenuOpen] = useState(false);
   const [activeHash, setActiveHash] = useState(window.location.hash);
   React.useEffect(() => { const fn = () => setScrolled(window.scrollY > 20); window.addEventListener('scroll', fn, { passive: true }); return () => window.removeEventListener('scroll', fn); }, []);
   React.useEffect(() => { const fn = () => setActiveHash(window.location.hash); window.addEventListener('hashchange', fn); return () => window.removeEventListener('hashchange', fn); }, []);
@@ -271,15 +271,14 @@ function Header({ detail = false }: { detail?: boolean }) {
   const currentPage = window.location.pathname.replace(/\/+$/, '') || '/';
   const isActive = (label: string, href: string) => {
     if (href.startsWith('/#')) {
-      const schoolRoute = label === 'School Programs' && currentPage.startsWith('/school-programs');
-      const collegeRoute = label === 'College Programs' && currentPage.startsWith('/college-programs');
+      const programsRoute = label === 'Programs' && (currentPage.startsWith('/school-programs') || currentPage.startsWith('/college-programs'));
       const homePage = label === 'Home' && currentPage === '/' && !activeHash;
-      return activeHash === href.slice(1) || schoolRoute || collegeRoute || homePage;
+      return activeHash === href.slice(1) || programsRoute || homePage;
     }
     return currentPage === href || currentPage.startsWith(`${href}/`);
   };
   return <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-    <a className="wordmark" href={homeHref('#home')} aria-label="Stackenzo EdTech home"><span className="brand-mark">S<span>.</span></span><span>stackenzo<small>EDTECH</small></span></a>
+    <a className="wordmark" href={homeHref('#home')} aria-label="Stackenzo EdTech home"><img src="/assets/stackenzo-logo.jpeg" alt="Stackenzo — Learn. Build. Inspire." /></a>
     <nav className="desktop-nav" aria-label="Main navigation">{navItems.map(([label, href]) => {
       if (label === 'Courses') {
         const selected = isActive(label, href);
@@ -292,26 +291,22 @@ function Header({ detail = false }: { detail?: boolean }) {
           </div>
         </div>;
       }
-      if (label === 'School Programs' || label === 'College Programs') {
-        const school = label === 'School Programs';
-        const programs = school ? schoolPrograms : collegePrograms;
-        const directoryHref = school ? '/school-programs' : '/college-programs';
-        const menuOpen = school ? schoolMenuOpen : collegeMenuOpen;
-        const setMenuOpen = school ? setSchoolMenuOpen : setCollegeMenuOpen;
+      if (label === 'Programs') {
         const selected = isActive(label, href);
-        return <div className={`desktop-nav-dropdown${selected ? ' is-current' : ''}${menuOpen ? ' is-open' : ''}`} key={label}>
-          <a className="desktop-nav-dropdown-link" aria-current={selected ? 'page' : undefined} href={homeHref(href)}>{label}</a>
-          <button className="desktop-nav-dropdown-toggle" type="button" aria-label={`Open ${label} menu`} aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}><ChevronDown size={13} /></button>
+        return <div className={`desktop-nav-dropdown${selected ? ' is-current' : ''}${programsMenuOpen ? ' is-open' : ''}`} key={label}>
+          <a className="desktop-nav-dropdown-link" aria-current={selected ? 'page' : undefined} aria-haspopup="true" aria-expanded={programsMenuOpen} href={homeHref(href)} onClick={(event) => { event.preventDefault(); setProgramsMenuOpen((value) => !value); }}>{label}</a>
+          <button className="desktop-nav-dropdown-toggle" type="button" aria-label="Open Programs menu" aria-expanded={programsMenuOpen} onClick={() => setProgramsMenuOpen((value) => !value)}><ChevronDown size={13} /></button>
           <div className="desktop-nav-dropdown-menu">
-            <a href={directoryHref} aria-current={currentPage === directoryHref ? 'page' : undefined}>All {label.toLowerCase()}</a>
-            {programs.map((program) => <a href={`${directoryHref}/${program.slug}`} aria-current={currentPage === `${directoryHref}/${program.slug}` ? 'page' : undefined} key={program.slug}>{program.title}</a>)}
+            <a href="/school-programs" aria-current={currentPage.startsWith('/school-programs') ? 'page' : undefined}>School Programs</a>
+            <a href="/college-programs" aria-current={currentPage.startsWith('/college-programs') ? 'page' : undefined}>College Programs</a>
           </div>
         </div>;
       }
       const selected = isActive(label, href);
       return <a className={selected ? 'is-active' : ''} aria-current={selected ? 'page' : undefined} key={label} href={homeHref(href)} onClick={() => { if (href.startsWith('/#')) setActiveHash(href.slice(1)); }}>{label}</a>;
     })}</nav>
-    <a className="button button-small button-light nav-cta" href="#contact">Enquire now <ArrowUpRight size={15} /></a>
+    <a className="button button-small button-light nav-cta" href="https://companywebsite-livid.vercel.app/">Enquire now <ArrowUpRight size={15} /></a>
+    <a className="button button-small button-light nav-cta nav-cta-call" href="#contact" aria-label="Contact Stackenzo" title="Contact Stackenzo"><Phone size={20} aria-hidden="true" /></a>
     <button className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button>
     <div className={`mobile-nav ${open ? 'mobile-nav-open' : ''}`} aria-hidden={!open}>{navItems.map(([label, href]) => {
       if (label === 'Courses') {
@@ -327,27 +322,22 @@ function Header({ detail = false }: { detail?: boolean }) {
           </div>}
         </div>;
       }
-      if (label === 'School Programs' || label === 'College Programs') {
-        const school = label === 'School Programs';
-        const programs = school ? schoolPrograms : collegePrograms;
-        const directoryHref = school ? '/school-programs' : '/college-programs';
-        const menuOpen = school ? schoolMenuOpen : collegeMenuOpen;
-        const setMenuOpen = school ? setSchoolMenuOpen : setCollegeMenuOpen;
+      if (label === 'Programs') {
         const selected = isActive(label, href);
         return <div className="mobile-nav-dropdown" key={label}>
           <div className="mobile-nav-dropdown-row">
-            <a className={`mobile-nav-dropdown-link${selected ? ' is-active' : ''}`} aria-current={selected ? 'page' : undefined} href={homeHref(href)} onClick={() => setOpen(false)}>{label}<ArrowUpRight size={15} /></a>
-            <button type="button" className="mobile-nav-dropdown-toggle" aria-label={`Open ${label} menu`} aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}><ChevronDown size={15} /></button>
+            <a className={`mobile-nav-dropdown-link${selected ? ' is-active' : ''}`} aria-current={selected ? 'page' : undefined} aria-haspopup="true" aria-expanded={programsMenuOpen} href={homeHref(href)} onClick={(event) => { event.preventDefault(); setProgramsMenuOpen((value) => !value); }}>{label}<ChevronDown size={15} /></a>
+            <button type="button" className="mobile-nav-dropdown-toggle" aria-label="Open Programs menu" aria-expanded={programsMenuOpen} onClick={() => setProgramsMenuOpen((value) => !value)}><ChevronDown size={15} /></button>
           </div>
-          {menuOpen && <div className="mobile-nav-submenu">
-            <a href={directoryHref} aria-current={currentPage === directoryHref ? 'page' : undefined} onClick={() => setOpen(false)}>All {label.toLowerCase()}</a>
-            {programs.map((program) => <a href={`${directoryHref}/${program.slug}`} aria-current={currentPage === `${directoryHref}/${program.slug}` ? 'page' : undefined} key={program.slug} onClick={() => setOpen(false)}>{program.title}<ArrowUpRight size={14} /></a>)}
+          {programsMenuOpen && <div className="mobile-nav-submenu">
+            <a href="/school-programs" aria-current={currentPage.startsWith('/school-programs') ? 'page' : undefined} onClick={() => setOpen(false)}>School Programs<ArrowUpRight size={14} /></a>
+            <a href="/college-programs" aria-current={currentPage.startsWith('/college-programs') ? 'page' : undefined} onClick={() => setOpen(false)}>College Programs<ArrowUpRight size={14} /></a>
           </div>}
         </div>;
       }
       const selected = isActive(label, href);
       return <a className={selected ? 'is-active' : ''} aria-current={selected ? 'page' : undefined} key={label} href={homeHref(href)} onClick={() => { if (href.startsWith('/#')) setActiveHash(href.slice(1)); setOpen(false); }}>{label}<ArrowUpRight size={16} /></a>;
-    })}<a className="button button-light" href="#contact" onClick={() => setOpen(false)}>Enquire now <ArrowUpRight size={16} /></a></div>
+    })}<div className="mobile-nav-cta-row"><a className="button button-light" href="https://companywebsite-livid.vercel.app/" onClick={() => setOpen(false)}>Enquire now <ArrowUpRight size={16} /></a><a className="button button-light nav-cta-call" href="#contact" aria-label="Contact Stackenzo" title="Contact Stackenzo" onClick={() => setOpen(false)}><Phone size={20} aria-hidden="true" /></a></div></div>
   </header>;
 }
 function Eyebrow({ children }: { children: React.ReactNode }) { return <div className="eyebrow"><span className="eyebrow-dot" />{children}</div>; }

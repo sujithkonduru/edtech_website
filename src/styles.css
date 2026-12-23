@@ -1776,6 +1776,34 @@ video{
   .site-header .brand-mark{width:27px;height:27px;font-size:19px}
 }
 
+.site-header .wordmark img{
+  display:block;
+  width:min(190px,42vw);
+  max-height:56px;
+  object-fit:contain;
+  mix-blend-mode:multiply;
+}
+
+.site-header .nav-cta-call{
+  width:44px;
+  height:44px;
+  min-width:44px;
+  padding:0;
+  border-radius:50%;
+  justify-content:center;
+}
+
+.mobile-nav-cta-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:15px;
+}
+
+.mobile-nav-cta-row .button{
+  margin-top:0;
+}
+
 .desktop-nav-dropdown{
   position:relative;
   display:flex;
