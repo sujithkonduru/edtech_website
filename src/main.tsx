@@ -305,8 +305,10 @@ function Header({ detail = false }: { detail?: boolean }) {
       const selected = isActive(label, href);
       return <a className={selected ? 'is-active' : ''} aria-current={selected ? 'page' : undefined} key={label} href={homeHref(href)} onClick={() => { if (href.startsWith('/#')) setActiveHash(href.slice(1)); }}>{label}</a>;
     })}</nav>
-    <a className="button button-small button-light nav-cta" href="https://companywebsite-livid.vercel.app/">Enquire now <ArrowUpRight size={15} /></a>
-    <a className="button button-small button-light nav-cta nav-cta-call" href="#contact" aria-label="Contact Stackenzo" title="Contact Stackenzo"><Phone size={20} aria-hidden="true" /></a>
+    <div className="header-actions">
+      <a className="button button-small button-light nav-cta" href="https://companywebsite-livid.vercel.app/">View Stackenzo <ArrowUpRight size={15} /></a>
+      <a className="button button-small button-light nav-cta nav-cta-call" href="#contact" aria-label="Contact Stackenzo" title="Contact Stackenzo"><Phone size={20} aria-hidden="true" /></a>
+    </div>
     <button className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button>
     <div className={`mobile-nav ${open ? 'mobile-nav-open' : ''}`} aria-hidden={!open}>{navItems.map(([label, href]) => {
       if (label === 'Courses') {
@@ -337,7 +339,7 @@ function Header({ detail = false }: { detail?: boolean }) {
       }
       const selected = isActive(label, href);
       return <a className={selected ? 'is-active' : ''} aria-current={selected ? 'page' : undefined} key={label} href={homeHref(href)} onClick={() => { if (href.startsWith('/#')) setActiveHash(href.slice(1)); setOpen(false); }}>{label}<ArrowUpRight size={16} /></a>;
-    })}<div className="mobile-nav-cta-row"><a className="button button-light" href="https://companywebsite-livid.vercel.app/" onClick={() => setOpen(false)}>Enquire now <ArrowUpRight size={16} /></a><a className="button button-light nav-cta-call" href="#contact" aria-label="Contact Stackenzo" title="Contact Stackenzo" onClick={() => setOpen(false)}><Phone size={20} aria-hidden="true" /></a></div></div>
+    })}<div className="mobile-nav-cta-row"><a className="button button-light" href="https://companywebsite-livid.vercel.app/" onClick={() => setOpen(false)}>View Stackenzo <ArrowUpRight size={16} /></a><a className="button button-light nav-cta-call" href="#contact" aria-label="Contact Stackenzo" title="Contact Stackenzo" onClick={() => setOpen(false)}><Phone size={20} aria-hidden="true" /></a></div></div>
   </header>;
 }
 function Eyebrow({ children }: { children: React.ReactNode }) { return <div className="eyebrow"><span className="eyebrow-dot" />{children}</div>; }

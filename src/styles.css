@@ -1791,12 +1791,26 @@ video{
   padding:0;
   border-radius:50%;
   justify-content:center;
+  background:#F25521;
+  color:#fff;
+}
+
+.site-header .nav-cta-call:hover{
+  background:#D94316;
+  color:#fff;
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
 }
 
 .mobile-nav-cta-row{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:6px;
   margin-top:15px;
 }
 
